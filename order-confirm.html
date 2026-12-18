@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Leanora Telehealth</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <div class="header-left">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html#services" class="nav-link">Services</a></li>
+            <li><a href="quiz.html" class="nav-link">Eligibility Quiz</a></li>
+            <li><a href="index.html#blog" class="nav-link">Journal</a></li>
+            <li><a href="index.html#faq" class="nav-link">Care FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-center">
+        <a href="index.html" class="brand-logo" aria-label="Leanora Telehealth Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leanora-logo-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#5B21B6" />
+                </linearGradient>
+              </defs>
+              <path d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z" fill="url(#leanora-logo-grad)" />
+              <path d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Leanora</span>
+            <span class="brand-tag">Telehealth</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <a href="cart.html" class="btn btn-ghost header-cart-link" aria-label="View shopping cart">
+          Cart
+          <span class="cart-count-badge" data-cart-count hidden>0</span>
+        </a>
+        <a href="index.html" class="btn btn-primary">Back Home</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#services" class="mobile-nav-link">Services</a></li>
+          <li><a href="quiz.html" class="mobile-nav-link">Eligibility Quiz</a></li>
+          <li><a href="index.html#blog" class="mobile-nav-link">Journal</a></li>
+          <li><a href="index.html#faq" class="mobile-nav-link">Care FAQ</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <a href="cart.html" class="btn btn-outline">Cart</a>
+          <a href="index.html" class="btn btn-primary">Back Home</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-page-main">
+    <div class="inner-container">
+      <div class="checkout-stepper" aria-label="Checkout progress">
+        <span class="step-pill is-done"><span class="step-pill-num">✓</span> Eligibility</span>
+        <span class="step-pill is-done"><span class="step-pill-num">✓</span> Cart</span>
+        <span class="step-pill is-done"><span class="step-pill-num">✓</span> Payment</span>
+        <span class="step-pill is-active"><span class="step-pill-num">4</span> Confirmed</span>
+      </div>
+
+      <div id="confirm-root"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Leanora footer">
+    <div class="footer-container">
+      <div class="footer-bottom" style="padding-top:0">
+        <p class="footer-copyright">&copy; 2026 Leanora Health, Inc. · Thank you for choosing Leanora</p>
+        <a href="index.html" class="footer-back-top">← Return Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const store = window.LeanoraStore;
+      if (!store) return;
+
+      const rootEl = document.getElementById("confirm-root");
+      const order = store.getLastOrder();
+
+      if (!order) {
+        rootEl.innerHTML = `
+          <div class="surface-card" style="text-align:center;padding:52px 24px">
+            <h1 style="margin:0 0 10px;color:var(--purple-950)">No recent order found</h1>
+            <p style="margin:0 0 22px;color:var(--text-secondary)">Explore our treatments or complete an eligibility quiz to start a care plan.</p>
+            <a href="pdp.html" class="btn btn-primary">Explore Treatments</a>
+          </div>
+        `;
+        return;
+      }
+
+      rootEl.innerHTML = `
+        <div class="confirm-hero">
+          <div class="confirm-check" aria-hidden="true">✓</div>
+          <span class="section-eyebrow" style="background:rgba(255,255,255,0.16);color:#ffffff">Order Confirmed · ${order.orderId}</span>
+          <h1 style="margin:6px 0 10px;font-size:clamp(1.85rem,3.5vw,2.65rem);font-weight:800">
+            Your care plan is underway, ${order.patient.name}
+          </h1>
+          <p style="margin:0 auto;max-width:560px;color:rgba(237,233,254,0.9);font-size:0.95rem">
+            A confirmation receipt has been sent to <strong>${order.patient.email}</strong>. A licensed Leanora physician is reviewing your intake now.
+          </p>
+        </div>
+
+        <div class="timeline-grid" aria-label="Order progress timeline">
+          <div class="timeline-step is-active">
+            <strong style="display:block;margin-bottom:4px;color:var(--purple-700)">1. Order Placed ✓</strong>
+            <span style="font-size:0.82rem;color:var(--text-secondary)">Intake &amp; payment secured on ${order.createdAt}.</span>
+          </div>
+          <div class="timeline-step">
+            <strong style="display:block;margin-bottom:4px;color:var(--purple-950)">2. Clinician Review</strong>
+            <span style="font-size:0.82rem;color:var(--text-secondary)">Board-certified MD reviews within 4 hours.</span>
+          </div>
+          <div class="timeline-step">
+            <strong style="display:block;margin-bottom:4px;color:var(--purple-950)">3. Pharmacy Dispatch</strong>
+            <span style="font-size:0.82rem;color:var(--text-secondary)">Cold-chain discreet packing from US pharmacy.</span>
+          </div>
+          <div class="timeline-step">
+            <strong style="display:block;margin-bottom:4px;color:var(--purple-950)">4. 2-Day Delivery</strong>
+            <span style="font-size:0.82rem;color:var(--text-secondary)">Delivered directly to ${order.shipping.city}, ${order.shipping.zip}.</span>
+          </div>
+        </div>
+
+        <div class="commerce-grid">
+          <div class="surface-card">
+            <h2 style="margin:0 0 16px;font-size:1.2rem;color:var(--purple-950)">Items Ordered</h2>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              ${order.items
+                .map(
+                  (item) => `
+                <div class="cart-item" style="padding:14px">
+                  <img src="${item.image}" alt="${item.name}" class="cart-item-img" style="width:72px;height:72px" />
+                  <div>
+                    <h3 class="cart-item-title">${item.name}</h3>
+                    <div class="cart-item-meta">${item.planLabel} · Qty ${item.quantity}</div>
+                  </div>
+                  <strong style="color:var(--purple-950)">${store.formatCurrency(item.unitPrice * item.quantity)}</strong>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h2 style="margin:0 0 14px;font-size:1.2rem;color:var(--purple-950)">Delivery &amp; Receipt</h2>
+            <p style="margin:0 0 14px;font-size:0.88rem;line-height:1.55;color:var(--text-secondary)">
+              <strong style="color:var(--purple-950)">Ship To:</strong><br />
+              ${order.patient.name}<br />
+              ${order.shipping.street}<br />
+              ${order.shipping.city}, ${order.shipping.zip}
+            </p>
+            <div class="summary-row"><span>Payment (${order.payment.method})</span><strong>•••• ${order.payment.last4}</strong></div>
+            <div class="summary-row"><span>Subtotal</span><strong>${store.formatCurrency(order.subtotal)}</strong></div>
+            ${
+              order.discount > 0
+                ? `<div class="summary-row"><span>Promo Discount</span><strong style="color:#059669">−${store.formatCurrency(order.discount)}</strong></div>`
+                : ""
+            }
+            <div class="summary-row summary-row--total">
+              <span>Paid Today</span>
+              <span>${store.formatCurrency(order.total)}</span>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+              <button type="button" class="btn btn-outline" id="print-receipt-btn" style="flex:1">Print Receipt</button>
+              <a href="index.html" class="btn btn-primary" style="flex:1">Return to Home</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("print-receipt-btn").addEventListener("click", () => {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

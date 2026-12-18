@@ -1,0 +1,9 @@
+{
+  "name": "leanora-telehealth",
+  "version": "1.0.0",
+  "description": "Leanora telehealth website built step by step with HTML, CSS, and JavaScript",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eligibility Quiz — Leanora Telehealth</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <div class="header-left">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html#services" class="nav-link">Services</a></li>
+            <li><a href="quiz.html" class="nav-link is-active">Eligibility Quiz</a></li>
+            <li><a href="index.html#blog" class="nav-link">Journal</a></li>
+            <li><a href="index.html#faq" class="nav-link">Care FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-center">
+        <a href="index.html" class="brand-logo" aria-label="Leanora Telehealth Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leanora-logo-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#5B21B6" />
+                </linearGradient>
+              </defs>
+              <path d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z" fill="url(#leanora-logo-grad)" />
+              <path d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Leanora</span>
+            <span class="brand-tag">Telehealth</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <a href="cart.html" class="btn btn-ghost header-cart-link" aria-label="View shopping cart">
+          Cart
+          <span class="cart-count-badge" data-cart-count hidden>0</span>
+        </a>
+        <a href="pdp.html" class="btn btn-primary">Treatments</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#services" class="mobile-nav-link">Services</a></li>
+          <li><a href="quiz.html" class="mobile-nav-link is-active">Eligibility Quiz</a></li>
+          <li><a href="index.html#blog" class="mobile-nav-link">Journal</a></li>
+          <li><a href="index.html#faq" class="mobile-nav-link">Care FAQ</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <a href="cart.html" class="btn btn-outline">Cart</a>
+          <a href="pdp.html" class="btn btn-primary">Treatments</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-page-main">
+    <div class="inner-container inner-container--narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Clinical Eligibility Quiz</span>
+      </nav>
+
+      <div class="quiz-shell" id="quiz-shell">
+        <div class="quiz-top-bar">
+          <span class="section-eyebrow" style="margin-bottom:0">2-Minute Clinical Intake</span>
+          <span class="quiz-step-label" id="quiz-step-label">Step 1 of 5</span>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quiz-body"></div>
+
+        <p class="quiz-error" id="quiz-error" hidden></p>
+
+        <div class="quiz-actions" id="quiz-actions">
+          <button type="button" class="btn btn-outline" id="quiz-prev-btn" hidden>← Back</button>
+          <button type="button" class="btn btn-primary" id="quiz-next-btn" style="margin-left:auto">
+            Continue →
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Leanora footer">
+    <div class="footer-container">
+      <div class="footer-bottom" style="padding-top:0">
+        <p class="footer-copyright">&copy; 2026 Leanora Health, Inc. · HIPAA Protected Clinical Intake</p>
+        <a href="index.html" class="footer-back-top">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const store = window.LeanoraStore;
+      if (!store) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedSlug = params.get("product") || "glp1-weekly-care";
+
+      const state = {
+        step: 1,
+        goal: requestedSlug === "scalp-density-serum"
+          ? "hair"
+          : requestedSlug === "biomarker-lab-kit"
+          ? "labs"
+          : requestedSlug === "restorative-sleep-drops"
+          ? "sleep"
+          : "weight",
+        feet: 5,
+        inches: 7,
+        weightLbs: 194,
+        conditions: [],
+        safetyFlag: "none",
+        preference: requestedSlug === "metabolic-balance" ? "oral" : "injectable",
+        fullName: "",
+        stateCode: "CA",
+        ageConfirmed: true,
+      };
+
+      const stepLabelEl = document.getElementById("quiz-step-label");
+      const progressEl = document.getElementById("quiz-progress-fill");
+      const bodyEl = document.getElementById("quiz-body");
+      const errorEl = document.getElementById("quiz-error");
+      const actionsEl = document.getElementById("quiz-actions");
+      const prevBtn = document.getElementById("quiz-prev-btn");
+      const nextBtn = document.getElementById("quiz-next-btn");
+
+      function computeBmi() {
+        const totalIn = state.feet * 12 + state.inches;
+        if (!totalIn) return 26;
+        return (state.weightLbs / (totalIn * totalIn)) * 703;
+      }
+
+      function renderStep() {
+        errorEl.hidden = true;
+        stepLabelEl.textContent = state.step <= 5 ? `Step ${state.step} of 5` : "Assessment Complete";
+        progressEl.style.width = `${Math.min(100, (state.step / 5) * 100)}%`;
+        prevBtn.hidden = state.step === 1 || state.step === 6;
+        actionsEl.hidden = state.step === 6;
+        nextBtn.textContent = state.step === 5 ? "See Eligibility Result →" : "Continue →";
+
+        if (state.step === 1) {
+          const goals = [
+            { id: "weight", title: "Weight & Metabolic Care", sub: "GLP-1 Weekly Care or Oral Metabolic Balance" },
+            { id: "labs", title: "Biomarker Blood Screening", sub: "45+ lab markers reviewed by a physician" },
+            { id: "hair", title: "Hair & Scalp Density", sub: "Dermatologist-formulated topical Rx serum" },
+            { id: "sleep", title: "Restorative Sleep & Calm", sub: "Pharmacist-formulated calming drops" },
+          ];
+          bodyEl.innerHTML = `
+            <h1 class="quiz-step-title">What is your primary health goal?</h1>
+            <p class="quiz-step-desc">Select the focus area you’d like a Leanora clinician to evaluate today.</p>
+            <div class="quiz-options-grid">
+              ${goals
+                .map(
+                  (g) => `
+                <button type="button" class="quiz-option-card ${state.goal === g.id ? "is-selected" : ""}" data-goal="${g.id}">
+                  <span class="quiz-option-title">${g.title}</span>
+                  <span class="quiz-option-sub">${g.sub}</span>
+                </button>`
+                )
+                .join("")}
+            </div>
+          `;
+          bodyEl.querySelectorAll("[data-goal]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.goal = btn.dataset.goal;
+              renderStep();
+            });
+          });
+        } else if (state.step === 2) {
+          const bmi = computeBmi().toFixed(1);
+          bodyEl.innerHTML = `
+            <h1 class="quiz-step-title">What is your current height &amp; weight?</h1>
+            <p class="quiz-step-desc">Clinicians use BMI alongside health history to verify safe prescription eligibility (Live BMI: <strong>${bmi}</strong>).</p>
+            <div class="quiz-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="q-feet">Height (Feet)</label>
+                <input class="field-input" id="q-feet" type="number" min="4" max="7" value="${state.feet}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="q-inches">Height (Inches)</label>
+                <input class="field-input" id="q-inches" type="number" min="0" max="11" value="${state.inches}" />
+              </div>
+              <div class="field-group field-group--full">
+                <label class="field-label" for="q-weight">Current Weight (lbs)</label>
+                <input class="field-input" id="q-weight" type="number" min="80" max="450" value="${state.weightLbs}" />
+              </div>
+            </div>
+          `;
+          document.getElementById("q-feet").addEventListener("input", (e) => {
+            state.feet = Number(e.target.value) || 5;
+          });
+          document.getElementById("q-inches").addEventListener("input", (e) => {
+            state.inches = Number(e.target.value) || 0;
+          });
+          document.getElementById("q-weight").addEventListener("input", (e) => {
+            state.weightLbs = Number(e.target.value) || 180;
+          });
+        } else if (state.step === 3) {
+          const conditions = [
+            { id: "bp", title: "Elevated blood pressure", sub: "Managed or borderline hypertension" },
+            { id: "a1c", title: "Pre-diabetes or elevated A1C", sub: "Blood sugar management" },
+            { id: "lipids", title: "High cholesterol / triglycerides", sub: "Cardiometabolic support" },
+            { id: "none", title: "None of the above", sub: "Generally healthy baseline" },
+          ];
+          bodyEl.innerHTML = `
+            <h1 class="quiz-step-title">Do any of these health factors apply?</h1>
+            <p class="quiz-step-desc">Select any active conditions or select “None of the above”.</p>
+            <div class="quiz-options-grid">
+              ${conditions
+                .map((c) => {
+                  const active = state.conditions.includes(c.id);
+                  return `
+                  <button type="button" class="quiz-option-card ${active ? "is-selected" : ""}" data-cond="${c.id}">
+                    <span class="quiz-option-title">${c.title}</span>
+                    <span class="quiz-option-sub">${c.sub}</span>
+                  </button>`;
+                })
+                .join("")}
+            </div>
+          `;
+          bodyEl.querySelectorAll("[data-cond]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const id = btn.dataset.cond;
+              if (id === "none") {
+                state.conditions = ["none"];
+              } else {
+                state.conditions = state.conditions.filter((x) => x !== "none");
+                if (state.conditions.includes(id)) {
+                  state.conditions = state.conditions.filter((x) => x !== id);
+                } else {
+                  state.conditions.push(id);
+                }
+              }
+              renderStep();
+            });
+          });
+        } else if (state.step === 4) {
+          bodyEl.innerHTML = `
+            <h1 class="quiz-step-title">Clinical safety &amp; format preference</h1>
+            <p class="quiz-step-desc">Help your Leanora physician confirm safety and treatment format.</p>
+            <div class="quiz-form-grid">
+              <div class="field-group field-group--full">
+                <label class="field-label" for="q-safety">Do you have a history of medullary thyroid cancer (MTC), MEN 2, or are you currently pregnant/nursing?</label>
+                <select class="field-select" id="q-safety">
+                  <option value="none" ${state.safetyFlag === "none" ? "selected" : ""}>No, none of these apply</option>
+                  <option value="caution" ${state.safetyFlag === "caution" ? "selected" : ""}>Yes, one of these applies</option>
+                </select>
+              </div>
+              <div class="field-group field-group--full">
+                <label class="field-label" for="q-pref">Preferred care format</label>
+                <select class="field-select" id="q-pref">
+                  <option value="injectable" ${state.preference === "injectable" ? "selected" : ""}>Once-weekly GLP-1 pen (Maximum clinical results)</option>
+                  <option value="oral" ${state.preference === "oral" ? "selected" : ""}>Daily oral capsules (Needle-free)</option>
+                  <option value="kit" ${state.preference === "kit" ? "selected" : ""}>At-home lab screening / topical / drops</option>
+                </select>
+              </div>
+            </div>
+          `;
+          document.getElementById("q-safety").addEventListener("change", (e) => {
+            state.safetyFlag = e.target.value;
+          });
+          document.getElementById("q-pref").addEventListener("change", (e) => {
+            state.preference = e.target.value;
+          });
+        } else if (state.step === 5) {
+          const statesList = ["CA", "NY", "TX", "FL", "WA", "IL", "MA", "CO", "GA", "AZ"];
+          bodyEl.innerHTML = `
+            <h1 class="quiz-step-title">Confirm your patient profile</h1>
+            <p class="quiz-step-desc">Used to match you with a clinician licensed in your state.</p>
+            <div class="quiz-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="q-name">Full Name</label>
+                <input class="field-input" id="q-name" type="text" placeholder="e.g. Jordan Taylor" value="${state.fullName}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="q-state">State of Residence</label>
+                <select class="field-select" id="q-state">
+                  ${statesList
+                    .map((st) => `<option value="${st}" ${state.stateCode === st ? "selected" : ""}>${st}</option>`)
+                    .join("")}
+                </select>
+              </div>
+              <div class="field-group field-group--full">
+                <label style="display:flex;align-items:center;gap:10px;font-size:0.86rem;font-weight:600;color:var(--purple-950);cursor:pointer">
+                  <input type="checkbox" id="q-age" ${state.ageConfirmed ? "checked" : ""} />
+                  I confirm I am 18 years or older and my answers are accurate.
+                </label>
+              </div>
+            </div>
+          `;
+          document.getElementById("q-name").addEventListener("input", (e) => {
+            state.fullName = e.target.value;
+          });
+          document.getElementById("q-state").addEventListener("change", (e) => {
+            state.stateCode = e.target.value;
+          });
+          document.getElementById("q-age").addEventListener("change", (e) => {
+            state.ageConfirmed = e.target.checked;
+          });
+        } else if (state.step === 6) {
+          const bmi = computeBmi();
+          const hasMetabolicFactor = state.conditions.some((c) => c !== "none");
+          const safeForRx = state.safetyFlag === "none" && state.ageConfirmed;
+
+          let recommendedSlug = requestedSlug;
+          let statusLabel = "Pre-Qualified for Rx Care";
+          let isCaution = false;
+          let summaryMsg = "";
+
+          if (!safeForRx) {
+            isCaution = true;
+            recommendedSlug = "biomarker-lab-kit";
+            statusLabel = "Clinician Review Required · Safe Alternative";
+            summaryMsg =
+              "Based on your safety screening, prescription GLP-1 therapy is not recommended right now. We recommend starting with our physician-reviewed Biomarker Lab Kit.";
+          } else if (state.goal === "hair") {
+            recommendedSlug = "scalp-density-serum";
+            summaryMsg = `Great news${state.fullName ? `, ${state.fullName}` : ""}! You pre-qualify for Scalp Density Serum pending dermatologist photo review in ${state.stateCode}.`;
+          } else if (state.goal === "labs") {
+            recommendedSlug = "biomarker-lab-kit";
+            summaryMsg = `You’re all set for the at-home Biomarker Lab Kit—no prescription wait required.`;
+          } else if (state.goal === "sleep") {
+            recommendedSlug = "restorative-sleep-drops";
+            summaryMsg = `You’re cleared for Restorative Sleep Drops with fast 2-day shipping.`;
+          } else if (state.preference === "oral" || (bmi < 27 && !hasMetabolicFactor)) {
+            recommendedSlug = bmi >= 24 ? "metabolic-balance" : "biomarker-lab-kit";
+            summaryMsg =
+              bmi >= 24
+                ? `At a BMI of ${bmi.toFixed(1)}, you pre-qualify for daily oral Metabolic Balance with Leanora Core coaching.`
+                : `At a healthy BMI of ${bmi.toFixed(1)}, our clinician-reviewed Biomarker Lab Kit is the ideal fit.`;
+          } else {
+            recommendedSlug = "glp1-weekly-care";
+            summaryMsg = `At a BMI of ${bmi.toFixed(1)}, you pre-qualify for GLP-1 Weekly Care with a licensed Leanora physician in ${state.stateCode}.`;
+          }
+
+          const recProduct = store.getProductBySlug(recommendedSlug);
+          store.saveQuizResult({
+            eligible: safeForRx,
+            bmi: Number(bmi.toFixed(1)),
+            recommendedSlug,
+            fullName: state.fullName || "Leanora Member",
+            stateCode: state.stateCode,
+            completedAt: new Date().toISOString(),
+          });
+
+          bodyEl.innerHTML = `
+            <div class="quiz-result-banner">
+              <span class="quiz-result-pill ${isCaution ? "is-caution" : ""}">${statusLabel}</span>
+              <h1 class="quiz-step-title" style="color:#ffffff">${recProduct.name}</h1>
+              <p class="quiz-step-desc" style="color:rgba(237,233,254,0.9);margin-bottom:0">${summaryMsg}</p>
+            </div>
+
+            <div class="cart-item" style="margin-bottom:22px">
+              <img src="${recProduct.image}" alt="${recProduct.name}" class="cart-item-img" />
+              <div>
+                <span class="product-meta">${recProduct.meta}</span>
+                <h2 class="cart-item-title">${recProduct.name}</h2>
+                <p class="cart-item-meta">${recProduct.shortDesc}</p>
+              </div>
+              <div style="text-align:right">
+                <strong style="font-size:1.3rem;color:var(--purple-950)">${store.formatCurrency(recProduct.price)}</strong>
+                <span style="font-size:0.8rem;color:var(--text-secondary)">${recProduct.unit}</span>
+              </div>
+            </div>
+
+            <div class="pdp-cta-row">
+              <a href="pdp.html?product=${recProduct.slug}" class="btn btn-outline">View Product Details</a>
+              <button type="button" class="btn btn-primary" id="quiz-add-go-cart">
+                Add to Cart &amp; Continue →
+              </button>
+            </div>
+          `;
+
+          document.getElementById("quiz-add-go-cart").addEventListener("click", () => {
+            store.addToCart({ slug: recProduct.slug, planId: recProduct.plans[0].id, quantity: 1 });
+            window.location.href = "cart.html";
+          });
+        }
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (state.step > 1) {
+          state.step -= 1;
+          renderStep();
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (state.step === 5 && !state.ageConfirmed) {
+          errorEl.textContent = "Please confirm you are 18 years or older to continue.";
+          errorEl.hidden = false;
+          return;
+        }
+        if (state.step === 5 && !state.fullName.trim()) {
+          errorEl.textContent = "Please enter your full name for your clinician intake.";
+          errorEl.hidden = false;
+          return;
+        }
+        state.step += 1;
+        renderStep();
+      });
+
+      renderStep();
+    })();
+  </script>
+</body>
+</html>

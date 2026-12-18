@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treatment Details — Leanora Telehealth</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <div class="header-left">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html#services" class="nav-link is-active">Services</a></li>
+            <li><a href="quiz.html" class="nav-link">Eligibility Quiz</a></li>
+            <li><a href="index.html#blog" class="nav-link">Journal</a></li>
+            <li><a href="index.html#faq" class="nav-link">Care FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-center">
+        <a href="index.html" class="brand-logo" aria-label="Leanora Telehealth Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leanora-logo-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#5B21B6" />
+                </linearGradient>
+              </defs>
+              <path d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z" fill="url(#leanora-logo-grad)" />
+              <path d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Leanora</span>
+            <span class="brand-tag">Telehealth</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <a href="cart.html" class="btn btn-ghost header-cart-link" aria-label="View shopping cart">
+          Cart
+          <span class="cart-count-badge" data-cart-count hidden>0</span>
+        </a>
+        <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#services" class="mobile-nav-link is-active">Services</a></li>
+          <li><a href="quiz.html" class="mobile-nav-link">Eligibility Quiz</a></li>
+          <li><a href="index.html#blog" class="mobile-nav-link">Journal</a></li>
+          <li><a href="index.html#faq" class="mobile-nav-link">Care FAQ</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <a href="cart.html" class="btn btn-outline">Cart</a>
+          <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-page-main">
+    <div class="inner-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html#services">Treatments</a>
+        <span aria-hidden="true">/</span>
+        <span id="pdp-breadcrumb-name">Product</span>
+      </nav>
+
+      <!-- Quick Product Switcher Across All 5 Treatments -->
+      <div class="pdp-switcher" id="pdp-switcher" aria-label="Switch treatment"></div>
+
+      <div class="pdp-grid" id="pdp-root"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Leanora footer">
+    <div class="footer-container">
+      <div class="footer-bottom" style="padding-top:0">
+        <p class="footer-copyright">&copy; 2026 Leanora Health, Inc. All rights reserved.</p>
+        <a href="index.html" class="footer-back-top">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const store = window.LeanoraStore;
+      if (!store) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("product") || "glp1-weekly-care";
+      const product = store.getProductBySlug(slug);
+
+      document.title = `${product.name} — Leanora Telehealth`;
+      document.getElementById("pdp-breadcrumb-name").textContent = product.name;
+
+      const switcherEl = document.getElementById("pdp-switcher");
+      switcherEl.innerHTML = store.PRODUCTS.map(
+        (p) =>
+          `<a href="pdp.html?product=${p.slug}" class="pdp-switch-pill ${p.slug === product.slug ? "is-active" : ""}">${p.name}</a>`
+      ).join("");
+
+      let selectedPlanId = product.plans[0].id;
+      let quantity = 1;
+
+      const rootEl = document.getElementById("pdp-root");
+
+      function renderPdp() {
+        const eligible = store.isProductEligible(product.slug);
+        const quiz = store.getQuizResult();
+        const activePlan = product.plans.find((pl) => pl.id === selectedPlanId) || product.plans[0];
+
+        rootEl.innerHTML = `
+          <div class="pdp-gallery">
+            <img src="${product.image}" alt="${product.name}" />
+            <div class="pdp-trust-strip">
+              <span>Board-Certified MD</span>
+              <span>Free 2-Day Shipping</span>
+              <span>Cancel Anytime</span>
+            </div>
+          </div>
+
+          <div class="pdp-info-card">
+            <div>
+              <span class="section-eyebrow" style="margin-bottom:8px">${product.badge} · ${product.category}</span>
+              <h1 class="pdp-title">${product.name}</h1>
+            </div>
+
+            <div class="pdp-rating-row">
+              <span>★★★★★ ${product.rating}</span>
+              <span style="color:var(--text-secondary);font-weight:600">(${product.reviewCount} verified reviews)</span>
+            </div>
+
+            <p class="pdp-desc">${product.longDesc}</p>
+
+            <!-- Supply / Plan Selection -->
+            <div class="pdp-plans" role="group" aria-label="Select treatment plan">
+              ${product.plans
+                .map(
+                  (pl) => `
+                <button type="button" class="pdp-plan-option ${pl.id === selectedPlanId ? "is-selected" : ""}" data-plan="${pl.id}">
+                  <div>
+                    <div style="font-weight:800;color:var(--purple-950)">${pl.label}</div>
+                    <div style="font-size:0.78rem;color:var(--text-secondary)">${pl.note}</div>
+                  </div>
+                  <div class="pdp-plan-price">${store.formatCurrency(pl.price)}</div>
+                </button>`
+                )
+                .join("")}
+            </div>
+
+            <!-- Eligibility Check Status -->
+            <div class="pdp-eligibility-box ${eligible ? "is-cleared" : ""}">
+              <div>
+                <strong>${
+                  !product.requiresQuiz
+                    ? "No Prescription Quiz Needed"
+                    : eligible
+                    ? `Eligibility Verified${quiz && quiz.bmi ? ` (BMI ${quiz.bmi})` : ""} ✓`
+                    : "Requires 2-Min Clinical Eligibility Quiz"
+                }</strong>
+                <div style="font-size:0.78rem;opacity:0.86">
+                  ${
+                    !product.requiresQuiz
+                      ? "Available immediately with Leanora physician review."
+                      : eligible
+                      ? "You are cleared to add this treatment and complete checkout."
+                      : "Complete our short medical intake so a clinician can verify safe dosing."
+                  }
+                </div>
+              </div>
+              ${
+                product.requiresQuiz
+                  ? `<a href="quiz.html?product=${product.slug}" class="btn ${eligible ? "btn-outline" : "btn-primary"}" style="padding:8px 14px;font-size:0.8rem">${eligible ? "Retake Quiz" : "Start Quiz →"}</a>`
+                  : ""
+              }
+            </div>
+
+            <!-- Quantity & Purchase Actions -->
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+              <div class="qty-box" aria-label="Quantity">
+                <button type="button" class="qty-btn" id="pdp-qty-minus" aria-label="Decrease quantity">−</button>
+                <strong id="pdp-qty-val">${quantity}</strong>
+                <button type="button" class="qty-btn" id="pdp-qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+              <span style="font-size:0.9rem;font-weight:700;color:var(--purple-950)">
+                Total: ${store.formatCurrency(activePlan.price * quantity)}
+              </span>
+            </div>
+
+            <div class="pdp-cta-row">
+              <button type="button" class="btn btn-outline" id="pdp-add-cart">Add to Cart</button>
+              <button type="button" class="btn btn-primary" id="pdp-buy-now">
+                ${product.requiresQuiz && !eligible ? "Complete Quiz to Order →" : "Continue to Cart →"}
+              </button>
+            </div>
+
+            <p id="pdp-feedback" style="margin:0;font-size:0.84rem;font-weight:700;color:var(--purple-700)" hidden></p>
+
+            <ul class="pdp-highlights">
+              ${product.highlights.map((h) => `<li>✓ ${h}</li>`).join("")}
+            </ul>
+
+            <div class="pdp-safety">
+              <strong>Important Safety Information:</strong> ${product.safetyNote}
+            </div>
+          </div>
+        `;
+
+        rootEl.querySelectorAll("[data-plan]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedPlanId = btn.dataset.plan;
+            renderPdp();
+          });
+        });
+
+        document.getElementById("pdp-qty-minus").addEventListener("click", () => {
+          if (quantity > 1) {
+            quantity -= 1;
+            renderPdp();
+          }
+        });
+
+        document.getElementById("pdp-qty-plus").addEventListener("click", () => {
+          quantity += 1;
+          renderPdp();
+        });
+
+        document.getElementById("pdp-add-cart").addEventListener("click", () => {
+          store.addToCart({ slug: product.slug, planId: selectedPlanId, quantity });
+          const fb = document.getElementById("pdp-feedback");
+          fb.textContent = `Added ${quantity} × ${product.name} (${activePlan.label}) to your cart.`;
+          fb.hidden = false;
+        });
+
+        document.getElementById("pdp-buy-now").addEventListener("click", () => {
+          if (product.requiresQuiz && !eligible) {
+            window.location.href = `quiz.html?product=${product.slug}`;
+            return;
+          }
+          store.addToCart({ slug: product.slug, planId: selectedPlanId, quantity });
+          window.location.href = "cart.html";
+        });
+      }
+
+      renderPdp();
+    })();
+  </script>
+</body>
+</html>

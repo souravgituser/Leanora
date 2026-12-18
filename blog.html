@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Journal — Leanora Telehealth</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <div class="header-left">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html#services" class="nav-link">Services</a></li>
+            <li><a href="quiz.html" class="nav-link">Eligibility Quiz</a></li>
+            <li><a href="blog.html" class="nav-link is-active">Journal</a></li>
+            <li><a href="index.html#faq" class="nav-link">Care FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-center">
+        <a href="index.html" class="brand-logo" aria-label="Leanora Telehealth Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leanora-logo-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#5B21B6" />
+                </linearGradient>
+              </defs>
+              <path d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z" fill="url(#leanora-logo-grad)" />
+              <path d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Leanora</span>
+            <span class="brand-tag">Telehealth</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <a href="cart.html" class="btn btn-ghost header-cart-link" aria-label="View shopping cart">
+          Cart
+          <span class="cart-count-badge" data-cart-count hidden>0</span>
+        </a>
+        <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#services" class="mobile-nav-link">Services</a></li>
+          <li><a href="quiz.html" class="mobile-nav-link">Eligibility Quiz</a></li>
+          <li><a href="blog.html" class="mobile-nav-link is-active">Journal</a></li>
+          <li><a href="index.html#faq" class="mobile-nav-link">Care FAQ</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <a href="cart.html" class="btn btn-outline">Cart</a>
+          <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-page-main">
+    <div class="inner-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html#blog">Health Journal</a>
+        <span aria-hidden="true">/</span>
+        <span id="blog-breadcrumb-title">Article</span>
+      </nav>
+
+      <article id="blog-article-root"></article>
+
+      <section aria-labelledby="related-articles-heading" style="margin-top:44px">
+        <h2 id="related-articles-heading" class="blog-title" style="font-size:1.65rem;margin-bottom:24px">
+          More from <span class="blog-title-accent">Leanora Health Journal</span>
+        </h2>
+        <div class="blog-grid" id="related-articles-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Leanora footer">
+    <div class="footer-container">
+      <div class="footer-bottom" style="padding-top:0">
+        <p class="footer-copyright">&copy; 2026 Leanora Health, Inc. · Clinician-Reviewed Editorial</p>
+        <a href="index.html#blog" class="footer-back-top">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const store = window.LeanoraStore;
+      if (!store) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug") || store.BLOG_POSTS[0].slug;
+      const article = store.getBlogBySlug(slug);
+      const relatedProduct = store.getProductBySlug(article.recommendedProduct);
+
+      document.title = `${article.title} — Leanora Health Journal`;
+      document.getElementById("blog-breadcrumb-title").textContent = article.category;
+
+      const articleRoot = document.getElementById("blog-article-root");
+      articleRoot.innerHTML = `
+        <header class="article-header">
+          <span class="section-eyebrow">${article.category}</span>
+          <h1 class="article-title">${article.title}</h1>
+          <div class="article-meta">
+            <strong>${article.author}</strong>
+            <span>·</span>
+            <span>${article.role}</span>
+            <span>·</span>
+            <span>${article.date} · ${article.readTime}</span>
+          </div>
+        </header>
+
+        <figure class="article-hero-media">
+          <img src="${article.image}" alt="${article.title}" />
+        </figure>
+
+        <div class="article-body">
+          <p style="font-size:1.12rem;color:var(--purple-950);font-weight:600">${article.excerpt}</p>
+          ${article.sections
+            .map(
+              (sec) => `
+            <h2>${sec.heading}</h2>
+            <p>${sec.body}</p>`
+            )
+            .join("")}
+        </div>
+
+        <aside class="article-cta-box">
+          <div style="max-width:440px">
+            <span class="section-eyebrow" style="background:rgba(255,255,255,0.16);color:#ffffff">Recommended Leanora Care</span>
+            <h2 style="margin:4px 0 6px;font-size:1.35rem;font-weight:800">${relatedProduct.name}</h2>
+            <p style="margin:0;font-size:0.88rem;color:rgba(237,233,254,0.88)">${relatedProduct.shortDesc}</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="pdp.html?product=${relatedProduct.slug}" class="btn btn-white-pill">View Treatment</a>
+            <a href="quiz.html?product=${relatedProduct.slug}" class="btn btn-outline-light">Check Eligibility →</a>
+          </div>
+        </aside>
+      `;
+
+      const relatedGrid = document.getElementById("related-articles-grid");
+      const others = store.BLOG_POSTS.filter((p) => p.slug !== article.slug);
+      const listToShow = others.length > 0 ? others : store.BLOG_POSTS;
+
+      relatedGrid.innerHTML = listToShow
+        .map(
+          (post) => `
+        <article class="blog-card">
+          <a href="blog.html?slug=${post.slug}" class="blog-card-media">
+            <img src="${post.image}" alt="${post.title}" loading="lazy" />
+          </a>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span class="blog-tag">${post.category}</span>
+              <span class="blog-read-time">${post.readTime}</span>
+            </div>
+            <h3 class="blog-card-title"><a href="blog.html?slug=${post.slug}">${post.title}</a></h3>
+            <p class="blog-card-excerpt">${post.excerpt}</p>
+            <div class="blog-card-footer">
+              <span class="blog-author">${post.author}</span>
+              <a href="blog.html?slug=${post.slug}" class="blog-read-link">Read article →</a>
+            </div>
+          </div>
+        </article>`
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>

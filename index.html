@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leanora — Telehealth &amp; Virtual Care</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <!-- Left: Navigation (Desktop) & Menu Toggle (Mobile) -->
+      <div class="header-left">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="#services" class="nav-link is-active">Services</a></li>
+            <li><a href="quiz.html" class="nav-link">Eligibility Quiz</a></li>
+            <li><a href="#blog" class="nav-link">Journal</a></li>
+            <li><a href="#faq" class="nav-link">Care FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Center: Leanora Brand Logo -->
+      <div class="header-center">
+        <a href="index.html" class="brand-logo" aria-label="Leanora Telehealth Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leanora-logo-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#5B21B6" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z"
+                fill="url(#leanora-logo-grad)"
+              />
+              <path
+                d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34"
+                stroke="#FFFFFF"
+                stroke-width="2.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Leanora</span>
+            <span class="brand-tag">Telehealth</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Right: Patient Actions -->
+      <div class="header-right">
+        <a href="cart.html" class="btn btn-ghost header-cart-link" aria-label="View shopping cart">
+          Cart
+          <span class="cart-count-badge" data-cart-count hidden>0</span>
+        </a>
+        <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#services" class="mobile-nav-link is-active">Services</a></li>
+          <li><a href="quiz.html" class="mobile-nav-link">Eligibility Quiz</a></li>
+          <li><a href="#blog" class="mobile-nav-link">Journal</a></li>
+          <li><a href="#faq" class="mobile-nav-link">Care FAQ</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <a href="cart.html" class="btn btn-outline">Cart</a>
+          <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-canvas" aria-label="Page content">
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-container">
+        <!-- Left Column: Headline & Dual Care Cards -->
+        <div class="hero-content">
+          <h1 id="hero-heading" class="hero-title">
+            Trusted clinicians<br />
+            helping members<br />
+            <span class="hero-title-accent">thrive every day</span>
+          </h1>
+
+          <div class="hero-cards">
+            <!-- Card 1: Light Lavender (With medication) -->
+            <article class="care-card care-card--light">
+              <div class="care-card-body">
+                <div class="care-card-brand" aria-hidden="true">
+                  <span class="care-brand-wordmark">Leanora</span>
+                </div>
+                <h2 class="care-card-title">With medication</h2>
+                <p class="care-card-desc">
+                  Access clinician-prescribed GLP-1s and personalized weight-care medications if
+                  you qualify, plus ongoing virtual check-ins for lasting results.*
+                </p>
+                <div class="care-card-actions">
+                  <a href="quiz.html?product=glp1-weekly-care" class="btn btn-dark-purple">See if you qualify</a>
+                  <a href="pdp.html?product=glp1-weekly-care" class="btn btn-outline-dark">Learn more</a>
+                </div>
+              </div>
+
+              <div class="care-card-visual care-card-visual--meds">
+                <img
+                  src="assets/product-meds.jpg"
+                  alt="Leanora Rx prescription bottles and weight-care injector pens"
+                  loading="eager"
+                />
+              </div>
+            </article>
+
+            <!-- Card 2: Rich Royal Purple (Without medication) -->
+            <article class="care-card care-card--dark">
+              <div class="care-card-body">
+                <div class="care-card-brand" aria-hidden="true">
+                  <span class="care-brand-wordmark">Leanora</span>
+                </div>
+                <h2 class="care-card-title">Without medication</h2>
+                <p class="care-card-desc">
+                  Build healthy habits with our clinician-guided lifestyle &amp; telehealth coaching
+                  program—plus smart daily tracking tools that make it easy.**
+                </p>
+                <div class="care-card-actions">
+                  <a href="pdp.html?product=metabolic-balance" class="btn btn-white-pill">Join Core</a>
+                  <a href="pdp.html?product=biomarker-lab-kit" class="btn btn-outline-light">Join Core+</a>
+                </div>
+              </div>
+
+              <div class="care-card-visual care-card-visual--app">
+                <img
+                  src="assets/product-app.jpg"
+                  alt="Leanora mobile telehealth app with nutrition tracking and wellness bowl"
+                  loading="eager"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right Column: Vertical Member Results Slider -->
+        <div class="hero-slider-column" aria-label="Member transformation stories">
+          <div class="vertical-slider" id="hero-vertical-slider">
+            <div class="vertical-slider-track" id="vertical-slider-track">
+              <!-- Primary Slide Set -->
+              <figure class="member-slide">
+                <img src="assets/member-2.jpg" alt="Palmer, Leanora member" loading="eager" />
+                <figcaption class="member-badge">
+                  <span class="member-name">PALMER</span>
+                  <span class="member-stat">-10 lbs*</span>
+                </figcaption>
+              </figure>
+
+              <figure class="member-slide">
+                <img src="assets/member-1.jpg" alt="Madi, Leanora member" loading="eager" />
+                <figcaption class="member-badge">
+                  <span class="member-name">MADI</span>
+                  <span class="member-stat">-33 lbs*</span>
+                </figcaption>
+              </figure>
+
+              <figure class="member-slide">
+                <img src="assets/member-3.jpg" alt="Elena, Leanora member" loading="eager" />
+                <figcaption class="member-badge">
+                  <span class="member-name">ELENA</span>
+                  <span class="member-stat">-24 lbs*</span>
+                </figcaption>
+              </figure>
+
+              <figure class="member-slide">
+                <img src="assets/member-4.jpg" alt="Marcus, Leanora member" loading="eager" />
+                <figcaption class="member-badge">
+                  <span class="member-name">MARCUS</span>
+                  <span class="member-stat">-19 lbs*</span>
+                </figcaption>
+              </figure>
+
+              <!-- Duplicate Set for Seamless Infinite Vertical Loop -->
+              <figure class="member-slide" aria-hidden="true">
+                <img src="assets/member-2.jpg" alt="" />
+                <figcaption class="member-badge">
+                  <span class="member-name">PALMER</span>
+                  <span class="member-stat">-10 lbs*</span>
+                </figcaption>
+              </figure>
+
+              <figure class="member-slide" aria-hidden="true">
+                <img src="assets/member-1.jpg" alt="" />
+                <figcaption class="member-badge">
+                  <span class="member-name">MADI</span>
+                  <span class="member-stat">-33 lbs*</span>
+                </figcaption>
+              </figure>
+
+              <figure class="member-slide" aria-hidden="true">
+                <img src="assets/member-3.jpg" alt="" />
+                <figcaption class="member-badge">
+                  <span class="member-name">ELENA</span>
+                  <span class="member-stat">-24 lbs*</span>
+                </figcaption>
+              </figure>
+
+              <figure class="member-slide" aria-hidden="true">
+                <img src="assets/member-4.jpg" alt="" />
+                <figcaption class="member-badge">
+                  <span class="member-name">MARCUS</span>
+                  <span class="member-stat">-19 lbs*</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Subtle Vertical Slider Controls -->
+            <div class="slider-controls" aria-label="Vertical slider controls">
+              <button
+                type="button"
+                class="slider-control-btn"
+                id="slider-toggle"
+                aria-label="Pause vertical slider"
+                aria-pressed="false"
+                title="Pause / Play slider"
+              >
+                <span class="slider-icon-pause" aria-hidden="true">❚❚</span>
+                <span class="slider-icon-play" aria-hidden="true">▶</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics Stats Banner (Between Hero & As Seen In) -->
+    <section class="stats-banner-section" aria-label="Leanora clinical impact statistics">
+      <div class="stats-banner-container">
+        <div class="stat-item">
+          <div class="stat-value" data-target="25" data-suffix="K">25K</div>
+          <div class="stat-label">Patients Served</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-value" data-target="98" data-suffix="%">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-value" data-target="40" data-suffix="+">40+</div>
+          <div class="stat-label">Specialties</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-value" data-target="1.2" data-decimals="1" data-suffix="K">1.2K</div>
+          <div class="stat-label">Licensed Doctors</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- As Seen In Press Slider Section -->
+    <section class="as-seen-section" aria-label="Featured media coverage">
+      <div class="as-seen-container">
+        <p class="as-seen-label">As seen in</p>
+
+        <div class="as-seen-marquee" role="region" aria-label="Press publications slider">
+          <div class="as-seen-track">
+            <!-- Primary Press Logo Set -->
+            <div class="as-seen-item"><span class="press-logo press-forbes">Forbes</span></div>
+            <div class="as-seen-item"><span class="press-logo press-healthline">healthline</span></div>
+            <div class="as-seen-item"><span class="press-logo press-vogue">VOGUE</span></div>
+            <div class="as-seen-item"><span class="press-logo press-nyt">The New York Times</span></div>
+            <div class="as-seen-item"><span class="press-logo press-bloomberg">Bloomberg</span></div>
+            <div class="as-seen-item"><span class="press-logo press-wh">Women’sHealth</span></div>
+            <div class="as-seen-item"><span class="press-logo press-time">TIME</span></div>
+            <div class="as-seen-item"><span class="press-logo press-nbc">NBC NEWS</span></div>
+
+            <!-- Duplicate Set for Seamless Loop -->
+            <div class="as-seen-item" aria-hidden="true"><span class="press-logo press-forbes">Forbes</span></div>
+            <div class="as-seen-item" aria-hidden="true"><span class="press-logo press-healthline">healthline</span></div>
+            <div class="as-seen-item" aria-hidden="true"><span class="press-logo press-vogue">VOGUE</span></div>
+            <div class="as-seen-item" aria-hidden="true"><span class="press-logo press-nyt">The New York Times</span></div>
+            <div class="as-seen-item" aria-hidden="true"><span class="press-logo press-bloomberg">Bloomberg</span></div>
+            <div class="as-seen-item" aria-hidden="true"><span class="press-logo press-wh">Women’sHealth</span></div>
+            <div class="as-seen-item" aria-hidden="true"><span class="press-logo press-time">TIME</span></div>
+            <div class="as-seen-item" aria-hidden="true"><span class="press-logo press-nbc">NBC NEWS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screening Video Showcase Section -->
+    <section class="video-feature-section" id="screening-video" aria-labelledby="video-section-heading">
+      <div class="video-feature-stage">
+        <video
+          class="video-feature-bg"
+          id="screening-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/video-cell-sphere.jpg"
+        >
+          <source src="assets/screening-video.mp4" type="video/mp4" />
+        </video>
+        <div class="video-feature-scrim" aria-hidden="true"></div>
+
+        <div class="video-feature-container">
+          <div class="video-feature-top">
+            <h2 id="video-section-heading" class="video-feature-title">
+              Screening<br />
+              saves life
+            </h2>
+
+            <div class="video-feature-side">
+              <button
+                type="button"
+                class="video-pill-trigger"
+                id="video-open-btn"
+                aria-label="Play Leanora preventive health screening video"
+                aria-haspopup="dialog"
+                aria-controls="video-modal"
+              >
+                <span class="video-pill-thumb">
+                  <img src="assets/video-lab-thumb.jpg" alt="" />
+                </span>
+                <span class="video-pill-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5.5L19 12L8 18.5V5.5Z" fill="currentColor" />
+                  </svg>
+                </span>
+              </button>
+
+              <p class="video-feature-desc">
+                It’s time to start feeling your best with our range of home blood tests. Fast,
+                accurate, scientific data gives you detailed insights into your health.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Clinical BMI Calculator Section (Between Video & Products) -->
+    <section class="bmi-section" id="bmi-calculator" aria-labelledby="bmi-heading">
+      <div class="bmi-container">
+        <div class="bmi-grid">
+          <!-- Left Panel: Interactive Controls & Health Factors -->
+          <div class="bmi-inputs-panel">
+            <div class="bmi-panel-header">
+              <span class="bmi-eyebrow">Clinical Metabolic Check</span>
+              <h2 id="bmi-heading" class="bmi-title">
+                Calculate your BMI &amp; <span class="bmi-title-accent">personalized care fit</span>
+              </h2>
+              <p class="bmi-subtitle">
+                Estimate your Body Mass Index, discover your healthy weight range, and see which
+                Leanora telehealth pathway fits your profile.
+              </p>
+            </div>
+
+            <!-- Unit Toggle -->
+            <div class="bmi-unit-row">
+              <span class="bmi-field-label">Measurement units</span>
+              <div class="bmi-unit-switch" role="group" aria-label="Unit system">
+                <button
+                  type="button"
+                  class="bmi-unit-btn is-active"
+                  id="bmi-unit-us"
+                  data-unit="us"
+                  aria-pressed="true"
+                >
+                  US (ft · lbs)
+                </button>
+                <button
+                  type="button"
+                  class="bmi-unit-btn"
+                  id="bmi-unit-metric"
+                  data-unit="metric"
+                  aria-pressed="false"
+                >
+                  Metric (cm · kg)
+                </button>
+              </div>
+            </div>
+
+            <!-- Height Control -->
+            <div class="bmi-control-card">
+              <div class="bmi-control-top">
+                <label class="bmi-field-label" for="bmi-height-slider">Height</label>
+                <div class="bmi-inline-inputs" id="bmi-height-us-inputs">
+                  <div class="bmi-number-box">
+                    <input
+                      type="number"
+                      id="bmi-height-ft"
+                      min="4"
+                      max="7"
+                      value="5"
+                      aria-label="Height in feet"
+                    />
+                    <span>ft</span>
+                  </div>
+                  <div class="bmi-number-box">
+                    <input
+                      type="number"
+                      id="bmi-height-in"
+                      min="0"
+                      max="11"
+                      value="7"
+                      aria-label="Height in inches"
+                    />
+                    <span>in</span>
+                  </div>
+                </div>
+                <div class="bmi-inline-inputs" id="bmi-height-metric-inputs" hidden>
+                  <div class="bmi-number-box">
+                    <input
+                      type="number"
+                      id="bmi-height-cm"
+                      min="120"
+                      max="225"
+                      value="170"
+                      aria-label="Height in centimeters"
+                    />
+                    <span>cm</span>
+                  </div>
+                </div>
+              </div>
+              <input
+                type="range"
+                class="bmi-slider"
+                id="bmi-height-slider"
+                min="48"
+                max="88"
+                value="67"
+                aria-label="Height slider"
+              />
+            </div>
+
+            <!-- Weight Control -->
+            <div class="bmi-control-card">
+              <div class="bmi-control-top">
+                <label class="bmi-field-label" for="bmi-weight-slider">Weight</label>
+                <div class="bmi-inline-inputs">
+                  <div class="bmi-number-box">
+                    <input
+                      type="number"
+                      id="bmi-weight-input"
+                      min="80"
+                      max="400"
+                      value="182"
+                      aria-label="Weight value"
+                    />
+                    <span id="bmi-weight-unit">lbs</span>
+                  </div>
+                </div>
+              </div>
+              <input
+                type="range"
+                class="bmi-slider"
+                id="bmi-weight-slider"
+                min="80"
+                max="400"
+                value="182"
+                aria-label="Weight slider"
+              />
+            </div>
+
+            <!-- Optional Health Considerations for Clinical Eligibility Context -->
+            <div class="bmi-factors-block">
+              <span class="bmi-field-label">Optional health context (helps refine care eligibility)</span>
+              <div class="bmi-factors-chips" role="group" aria-label="Weight-related health factors">
+                <button type="button" class="bmi-chip" data-factor="bp" aria-pressed="false">
+                  Elevated blood pressure
+                </button>
+                <button type="button" class="bmi-chip" data-factor="a1c" aria-pressed="false">
+                  Pre-diabetes / A1C
+                </button>
+                <button type="button" class="bmi-chip" data-factor="lipids" aria-pressed="false">
+                  High cholesterol
+                </button>
+                <button type="button" class="bmi-chip" data-factor="sleep" aria-pressed="false">
+                  Sleep or joint strain
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Live BMI Gauge, Target Range & Informative Clinical Guidance -->
+          <div class="bmi-result-panel" aria-live="polite">
+            <div class="bmi-result-top">
+              <span class="bmi-result-kicker">Your Live BMI Assessment</span>
+              <span class="bmi-category-pill" id="bmi-category-pill">Overweight</span>
+            </div>
+
+            <!-- Semi-Circular Segmented Arc Gauge -->
+            <div class="bmi-gauge-wrap">
+              <svg class="bmi-gauge-svg" viewBox="0 0 320 182" fill="none" aria-hidden="true">
+                <!-- Underweight: 14 to 18.5 -->
+                <path
+                  d="M 40 160 A 120 120 0 0 1 55.0 101.9"
+                  stroke="#93C5FD"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                />
+                <!-- Healthy: 18.5 to 25 -->
+                <path
+                  d="M 55.0 101.9 A 120 120 0 0 1 120.4 46.7"
+                  stroke="#34D399"
+                  stroke-width="18"
+                />
+                <!-- Overweight: 25 to 30 -->
+                <path
+                  d="M 120.4 46.7 A 120 120 0 0 1 186.7 43.0"
+                  stroke="#C4B5FD"
+                  stroke-width="18"
+                />
+                <!-- Obesity: 30 to 42 -->
+                <path
+                  d="M 186.7 43.0 A 120 120 0 0 1 280 160"
+                  stroke="#A855F7"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                />
+                <!-- Live Indicator Marker -->
+                <circle id="bmi-gauge-halo" cx="170" cy="41" r="14" fill="#FFFFFF" fill-opacity="0.24" />
+                <circle id="bmi-gauge-dot" cx="170" cy="41" r="8" fill="#FFFFFF" stroke="#5B21B6" stroke-width="3.5" />
+              </svg>
+
+              <div class="bmi-gauge-readout">
+                <span class="bmi-score" id="bmi-score">28.5</span>
+                <span class="bmi-score-unit">kg/m²</span>
+              </div>
+            </div>
+
+            <!-- Informative Metrics Row -->
+            <div class="bmi-insights-row">
+              <div class="bmi-insight-box">
+                <span class="bmi-insight-label">Healthy weight for height</span>
+                <strong class="bmi-insight-value" id="bmi-healthy-range">118 – 159 lbs</strong>
+              </div>
+              <div class="bmi-insight-box">
+                <span class="bmi-insight-label">Distance to healthy range</span>
+                <strong class="bmi-insight-value" id="bmi-weight-delta">23 lbs above</strong>
+              </div>
+            </div>
+
+            <!-- 4-Tier Reference Brackets -->
+            <div class="bmi-scale-grid" role="list" aria-label="BMI classification brackets">
+              <div class="bmi-scale-item" data-bracket="underweight" role="listitem">
+                <span class="bmi-scale-range">&lt; 18.5</span>
+                <span class="bmi-scale-name">Underweight</span>
+              </div>
+              <div class="bmi-scale-item" data-bracket="healthy" role="listitem">
+                <span class="bmi-scale-range">18.5 – 24.9</span>
+                <span class="bmi-scale-name">Healthy</span>
+              </div>
+              <div class="bmi-scale-item is-active" data-bracket="overweight" role="listitem">
+                <span class="bmi-scale-range">25.0 – 29.9</span>
+                <span class="bmi-scale-name">Overweight</span>
+              </div>
+              <div class="bmi-scale-item" data-bracket="obesity" role="listitem">
+                <span class="bmi-scale-range">30.0+</span>
+                <span class="bmi-scale-name">Elevated</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Clinical Guidance Card -->
+            <div class="bmi-guidance-card">
+              <div class="bmi-guidance-header">
+                <span class="bmi-guidance-tag" id="bmi-guidance-tag">Recommended Pathway</span>
+                <strong class="bmi-guidance-title" id="bmi-guidance-title">
+                  Metabolic Balance + Lifestyle Coaching
+                </strong>
+              </div>
+              <p class="bmi-guidance-copy" id="bmi-guidance-copy">
+                Your BMI falls in the overweight range. Pair clinician-guided oral care with
+                at-home biomarker insights, or select any health factor to check GLP-1 eligibility.
+              </p>
+              <div class="bmi-guidance-footer">
+                <a href="#services" class="btn btn-white-pill bmi-guidance-cta" id="bmi-guidance-cta">
+                  Explore Matched Treatments →
+                </a>
+                <span class="bmi-disclaimer">
+                  BMI is a screening metric; a Leanora physician evaluates your full health history.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Telehealth Product Listing Slider (5 Products, 4.5 Visible) -->
+    <section class="products-section" id="services" aria-labelledby="products-heading">
+      <div class="products-header-container">
+        <div class="products-header-copy">
+          <span class="products-eyebrow">Clinician-Curated Care</span>
+          <h2 id="products-heading" class="products-title">
+            Personalized treatments, <span class="products-title-accent">delivered to you</span>
+          </h2>
+          <p class="products-subtitle">
+            Prescription therapies and diagnostic kits prescribed by board-certified Leanora clinicians.
+          </p>
+        </div>
+
+        <div class="products-nav" aria-label="Product slider controls">
+          <button
+            type="button"
+            class="products-nav-btn"
+            id="products-prev"
+            aria-label="Previous product"
+            disabled
+          >
+            &#8592;
+          </button>
+          <button
+            type="button"
+            class="products-nav-btn"
+            id="products-next"
+            aria-label="Next product"
+          >
+            &#8594;
+          </button>
+        </div>
+      </div>
+
+      <div class="products-slider-container">
+        <div
+          class="products-slider-viewport"
+          id="products-slider-viewport"
+          tabindex="0"
+          role="region"
+          aria-label="Leanora telehealth products"
+        >
+          <div class="products-track" id="products-track">
+            <!-- Product 1 -->
+            <article class="product-card">
+              <a href="pdp.html?product=glp1-weekly-care" class="product-card-media">
+                <span class="product-badge product-badge--rx">Rx</span>
+                <img
+                  src="assets/product-glp1.jpg"
+                  alt="Leanora GLP-1 Weekly Care injector pen and clinical box"
+                  loading="lazy"
+                />
+              </a>
+              <div class="product-card-body">
+                <span class="product-meta">Weight Management · Free 2-day shipping</span>
+                <h3 class="product-title">
+                  <a href="pdp.html?product=glp1-weekly-care">GLP-1 Weekly Care</a>
+                </h3>
+                <p class="product-desc">
+                  Once-weekly clinician-prescribed metabolic therapy with ongoing virtual check-ins.
+                </p>
+              </div>
+              <div class="product-card-footer">
+                <div class="product-price">
+                  <span class="product-amount">$149</span><span class="product-unit">/mo</span>
+                </div>
+                <a href="pdp.html?product=glp1-weekly-care" class="btn btn-primary product-cta">Get started</a>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product-card">
+              <a href="pdp.html?product=metabolic-balance" class="product-card-media">
+                <span class="product-badge product-badge--rx">Rx</span>
+                <img
+                  src="assets/product-metabolic.jpg"
+                  alt="Leanora Metabolic Balance 60 capsules prescription bottle"
+                  loading="lazy"
+                />
+              </a>
+              <div class="product-card-body">
+                <span class="product-meta">Daily Oral · Doctor consultation included</span>
+                <h3 class="product-title">
+                  <a href="pdp.html?product=metabolic-balance">Metabolic Balance</a>
+                </h3>
+                <p class="product-desc">
+                  Daily prescription capsule support designed to curb cravings and steady energy.
+                </p>
+              </div>
+              <div class="product-card-footer">
+                <div class="product-price">
+                  <span class="product-amount">$79</span><span class="product-unit">/mo</span>
+                </div>
+                <a href="pdp.html?product=metabolic-balance" class="btn btn-primary product-cta">Get started</a>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product-card">
+              <a href="pdp.html?product=biomarker-lab-kit" class="product-card-media">
+                <span class="product-badge product-badge--kit">Lab Kit</span>
+                <img
+                  src="assets/product-bloodkit.jpg"
+                  alt="Leanora Biomarker Lab Kit for at-home blood screening"
+                  loading="lazy"
+                />
+              </a>
+              <div class="product-card-body">
+                <span class="product-meta">At-Home Diagnostics · CLIA lab review</span>
+                <h3 class="product-title">
+                  <a href="pdp.html?product=biomarker-lab-kit">Biomarker Lab Kit</a>
+                </h3>
+                <p class="product-desc">
+                  Comprehensive at-home blood panel analyzing 45+ metabolic &amp; heart markers.
+                </p>
+              </div>
+              <div class="product-card-footer">
+                <div class="product-price">
+                  <span class="product-amount">$99</span><span class="product-unit">/kit</span>
+                </div>
+                <a href="pdp.html?product=biomarker-lab-kit" class="btn btn-primary product-cta">Get started</a>
+              </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="product-card">
+              <a href="pdp.html?product=scalp-density-serum" class="product-card-media">
+                <span class="product-badge product-badge--rx">Rx</span>
+                <img
+                  src="assets/product-hairserum.jpg"
+                  alt="Leanora Scalp Density Serum frosted dropper bottle"
+                  loading="lazy"
+                />
+              </a>
+              <div class="product-card-body">
+                <span class="product-meta">Hair Restoration · Dermatologist-backed</span>
+                <h3 class="product-title">
+                  <a href="pdp.html?product=scalp-density-serum">Scalp Density Serum</a>
+                </h3>
+                <p class="product-desc">
+                  Targeted clinical dropper formula crafted to promote thicker, fuller hair growth.
+                </p>
+              </div>
+              <div class="product-card-footer">
+                <div class="product-price">
+                  <span class="product-amount">$59</span><span class="product-unit">/mo</span>
+                </div>
+                <a href="pdp.html?product=scalp-density-serum" class="btn btn-primary product-cta">Get started</a>
+              </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article class="product-card">
+              <a href="pdp.html?product=restorative-sleep-drops" class="product-card-media">
+                <span class="product-badge product-badge--wellness">Wellness</span>
+                <img
+                  src="assets/product-sleepdrops.jpg"
+                  alt="Leanora Restorative Sleep calming botanical drops bottle"
+                  loading="lazy"
+                />
+              </a>
+              <div class="product-card-body">
+                <span class="product-meta">Sleep &amp; Calm · Pharmacist formulated</span>
+                <h3 class="product-title">
+                  <a href="pdp.html?product=restorative-sleep-drops">Restorative Sleep Drops</a>
+                </h3>
+                <p class="product-desc">
+                  Fast-absorbing nighttime botanical drops to help calm your mind and deepen rest.
+                </p>
+              </div>
+              <div class="product-card-footer">
+                <div class="product-price">
+                  <span class="product-amount">$49</span><span class="product-unit">/mo</span>
+                </div>
+                <a href="pdp.html?product=restorative-sleep-drops" class="btn btn-primary product-cta">Get started</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="products-progress-row">
+          <div class="products-progress-track" aria-hidden="true">
+            <div class="products-progress-fill" id="products-progress-fill"></div>
+          </div>
+          <span class="products-count-label" id="products-count-label">Showing 4.5 of 5 products</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Recognition & Clinician/Member Stories Bento Section -->
+    <section class="standard-section" id="specialists" aria-labelledby="standard-heading">
+      <div class="standard-container">
+        <header class="standard-header">
+          <h2 id="standard-heading" class="standard-title">
+            The new standard <span class="standard-title-italic">for health</span>
+          </h2>
+          <p class="standard-subtitle">Health for a new, discerning generation</p>
+        </header>
+
+        <div class="standard-bento-grid">
+          <!-- Column 1: Award Top + Portrait Bottom -->
+          <div class="bento-col">
+            <article class="bento-award-card" aria-label="Self-Care Awards 2025 recognition">
+              <div class="award-lockup award-selfcare">
+                <span class="award-script">Wellness Daily</span>
+                <span class="award-caps-bold">SELF-CARE</span>
+                <span class="award-caps-sub">AWARDS 2025</span>
+              </div>
+            </article>
+
+            <article class="bento-quote-card bento-quote-card--tall">
+              <img
+                src="assets/member-2.jpg"
+                alt="Palmer and Claire, Leanora telehealth members"
+                class="bento-portrait"
+                loading="lazy"
+              />
+              <div class="bento-quote-overlay">
+                <blockquote class="bento-quote-text">
+                  “We deeply believe in Leanora’s mission.”
+                </blockquote>
+                <cite class="bento-quote-author">PALMER &amp; CLAIRE</cite>
+              </div>
+            </article>
+          </div>
+
+          <!-- Column 2: Dark B&W Portrait Top + Award Bottom -->
+          <div class="bento-col">
+            <article class="bento-quote-card bento-quote-card--tall bento-quote-card--noir">
+              <img
+                src="assets/member-4.jpg"
+                alt="Dr. Marcus Brooks, clinical neuroscience advisor"
+                class="bento-portrait bento-portrait--noir"
+                loading="lazy"
+              />
+              <div class="bento-quote-overlay">
+                <blockquote class="bento-quote-text">
+                  “I’ve been so impressed by Leanora.”
+                </blockquote>
+                <cite class="bento-quote-author">DR. MARCUS BROOKS</cite>
+              </div>
+            </article>
+
+            <article class="bento-award-card" aria-label="Fast Company Most Innovative Companies">
+              <div class="award-lockup award-fastcompany">
+                <span class="award-fc-brand">FAST<span class="award-fc-accent">COMPANY</span></span>
+                <span class="award-fc-sub">Most Innovative<br />Companies 2025</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Column 3: Award Top + Clinician Portrait Bottom -->
+          <div class="bento-col">
+            <article class="bento-award-card" aria-label="Time 100 Most Influential Companies">
+              <div class="award-lockup award-time">
+                <span class="award-time-top">TIME<span class="award-time-num">100</span></span>
+                <span class="award-time-sub">MOST INFLUENTIAL</span>
+                <span class="award-time-bold">COMPANIES</span>
+              </div>
+            </article>
+
+            <article class="bento-quote-card bento-quote-card--tall">
+              <img
+                src="assets/member-3.jpg"
+                alt="Dr. Elena Ashton, board-certified physician"
+                class="bento-portrait bento-portrait--editorial"
+                loading="lazy"
+              />
+              <div class="bento-quote-overlay">
+                <blockquote class="bento-quote-text">
+                  “I recommend Leanora for every patient, every stage of life.”
+                </blockquote>
+                <cite class="bento-quote-author">DR. ELENA ASHTON</cite>
+              </div>
+            </article>
+          </div>
+
+          <!-- Column 4: Lifestyle Portrait Top + Award Badge Bottom -->
+          <div class="bento-col">
+            <article class="bento-quote-card bento-quote-card--tall">
+              <img
+                src="assets/member-1.jpg"
+                alt="Madi Vance, Leanora health member"
+                class="bento-portrait bento-portrait--warm"
+                loading="lazy"
+              />
+              <div class="bento-quote-overlay">
+                <blockquote class="bento-quote-text">
+                  “Leanora helps me understand my own biology.”
+                </blockquote>
+                <cite class="bento-quote-author">MADI VANCE</cite>
+              </div>
+            </article>
+
+            <article class="bento-award-card" aria-label="Top Health Startups 2026">
+              <div class="award-badge-box">
+                <span class="award-badge-mini">Leanora Health</span>
+                <span class="award-badge-main">Top</span>
+                <span class="award-badge-sub">Telehealth</span>
+                <span class="award-badge-year">2026</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Patient Reviews Section -->
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="reviews-container">
+        <div class="reviews-header">
+          <div class="reviews-header-copy">
+            <span class="reviews-eyebrow">Verified Member Reviews</span>
+            <h2 id="reviews-heading" class="reviews-title">
+              Real stories from <span class="reviews-title-accent">Leanora patients</span>
+            </h2>
+            <p class="reviews-subtitle">
+              Honest feedback from members using Leanora telehealth care, prescriptions, and lab kits.
+            </p>
+          </div>
+
+          <div class="reviews-rating-box" aria-label="4.9 out of 5 overall rating">
+            <div class="reviews-score-col">
+              <span class="reviews-score-num">4.9</span>
+              <span class="reviews-score-max">/ 5.0</span>
+            </div>
+            <div class="reviews-score-meta">
+              <div class="reviews-stars" aria-hidden="true">★★★★★</div>
+              <span class="reviews-score-count">14,200+ verified patient reviews</span>
+              <span class="reviews-score-note">98% recommend Leanora clinicians</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-filters" role="group" aria-label="Filter patient reviews by category">
+          <button
+            type="button"
+            class="review-filter-btn is-active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All Reviews
+          </button>
+          <button
+            type="button"
+            class="review-filter-btn"
+            data-filter="weight"
+            aria-pressed="false"
+          >
+            GLP-1 &amp; Weight Care
+          </button>
+          <button
+            type="button"
+            class="review-filter-btn"
+            data-filter="lab"
+            aria-pressed="false"
+          >
+            Biomarker Lab Kit
+          </button>
+          <button
+            type="button"
+            class="review-filter-btn"
+            data-filter="wellness"
+            aria-pressed="false"
+          >
+            Hair &amp; Sleep Care
+          </button>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid">
+          <!-- Review 1 -->
+          <article class="review-card" data-category="weight">
+            <div class="review-card-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="review-verified">Verified · GLP-1 Weekly Care</span>
+            </div>
+            <p class="review-text">
+              “My clinician answered every question within hours, adjusted my dose smoothly, and
+              shipped everything discreetly in two days. Down 24 lbs and my energy is back.”
+            </p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">SP</span>
+              <div class="review-author-info">
+                <strong class="review-author-name">Sarah P. · Austin, TX</strong>
+                <span class="review-outcome">-24 lbs in 4 months</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="review-card" data-category="lab">
+            <div class="review-card-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="review-verified">Verified · Biomarker Lab Kit</span>
+            </div>
+            <p class="review-text">
+              “Instead of waiting weeks for a clinic visit, I got 45+ blood markers explained in plain
+              language by a Leanora doctor—plus a clear supplement and nutrition plan.”
+            </p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">DK</span>
+              <div class="review-author-info">
+                <strong class="review-author-name">David K. · Seattle, WA</strong>
+                <span class="review-outcome">A1C improved 0.6%</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="review-card" data-category="weight">
+            <div class="review-card-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="review-verified">Verified · Metabolic Balance</span>
+            </div>
+            <p class="review-text">
+              “I wanted a non-injectable option first. Metabolic Balance curbed my late-night
+              cravings within two weeks, and the app check-ins kept me accountable.”
+            </p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">MR</span>
+              <div class="review-author-info">
+                <strong class="review-author-name">Maya R. · Chicago, IL</strong>
+                <span class="review-outcome">-16 lbs · Daily Oral Plan</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 4 -->
+          <article class="review-card" data-category="wellness">
+            <div class="review-card-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="review-verified">Verified · Scalp Density Serum</span>
+            </div>
+            <p class="review-text">
+              “Noticeably less shedding by week six and thicker hairline density by month four.
+              Love that a dermatologist actually reviewed my photos before prescribing.”
+            </p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">AL</span>
+              <div class="review-author-info">
+                <strong class="review-author-name">Alex L. · Boston, MA</strong>
+                <span class="review-outcome">4 months on treatment</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 5 -->
+          <article class="review-card" data-category="wellness">
+            <div class="review-card-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="review-verified">Verified · Restorative Sleep</span>
+            </div>
+            <p class="review-text">
+              “No morning grogginess at all. The calming drops helped me fall asleep consistently
+              and stay asleep through the night during a stressful work stretch.”
+            </p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">JT</span>
+              <div class="review-author-info">
+                <strong class="review-author-name">Jordan T. · Denver, CO</strong>
+                <span class="review-outcome">Sleep score +28%</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 6 -->
+          <article class="review-card" data-category="lab">
+            <div class="review-card-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="review-verified">Verified · Core+ &amp; Lab Kit</span>
+            </div>
+            <p class="review-text">
+              “Finally a telehealth platform that feels calm, transparent, and physician-led. Every
+              follow-up message feels personal rather than copy-pasted.”
+            </p>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">NP</span>
+              <div class="review-author-info">
+                <strong class="review-author-name">Nadia P. · Atlanta, GA</strong>
+                <span class="review-outcome">Member for 9 months</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Transparent Brand Logo Slider Section -->
+    <section class="brand-slider-section" aria-label="Trusted clinical and pharmacy partners">
+      <div class="brand-slider-marquee" role="region" aria-label="Partner brand logo slider">
+        <div class="brand-slider-track">
+          <!-- Primary Brand Logo Set -->
+          <div class="brand-logo-item">
+            <span class="brand-item-mark" aria-hidden="true">◆</span>
+            <span class="brand-item-name">QuestCare Labs</span>
+          </div>
+
+          <div class="brand-logo-item">
+            <span class="brand-item-mark" aria-hidden="true">✚</span>
+            <span class="brand-item-name">MedVantage Rx</span>
+          </div>
+
+          <div class="brand-logo-item">
+            <span class="brand-item-mark" aria-hidden="true">◎</span>
+            <span class="brand-item-name">BioPulse</span>
+          </div>
+
+          <div class="brand-logo-item">
+            <span class="brand-item-mark" aria-hidden="true">◈</span>
+            <span class="brand-item-name">VitaCloud EHR</span>
+          </div>
+
+          <div class="brand-logo-item">
+            <span class="brand-item-mark" aria-hidden="true">✦</span>
+            <span class="brand-item-name">ClaraScript</span>
+          </div>
+
+          <div class="brand-logo-item">
+            <span class="brand-item-mark" aria-hidden="true">❖</span>
+            <span class="brand-item-name">NordicCold</span>
+          </div>
+
+          <div class="brand-logo-item">
+            <span class="brand-item-mark" aria-hidden="true">▲</span>
+            <span class="brand-item-name">PulseSync</span>
+          </div>
+
+          <div class="brand-logo-item">
+            <span class="brand-item-mark" aria-hidden="true">◉</span>
+            <span class="brand-item-name">Meridian MD</span>
+          </div>
+
+          <!-- Duplicate Set for Seamless Full-Width Infinite Loop -->
+          <div class="brand-logo-item" aria-hidden="true">
+            <span class="brand-item-mark">◆</span>
+            <span class="brand-item-name">QuestCare Labs</span>
+          </div>
+
+          <div class="brand-logo-item" aria-hidden="true">
+            <span class="brand-item-mark">✚</span>
+            <span class="brand-item-name">MedVantage Rx</span>
+          </div>
+
+          <div class="brand-logo-item" aria-hidden="true">
+            <span class="brand-item-mark">◎</span>
+            <span class="brand-item-name">BioPulse</span>
+          </div>
+
+          <div class="brand-logo-item" aria-hidden="true">
+            <span class="brand-item-mark">◈</span>
+            <span class="brand-item-name">VitaCloud EHR</span>
+          </div>
+
+          <div class="brand-logo-item" aria-hidden="true">
+            <span class="brand-item-mark">✦</span>
+            <span class="brand-item-name">ClaraScript</span>
+          </div>
+
+          <div class="brand-logo-item" aria-hidden="true">
+            <span class="brand-item-mark">❖</span>
+            <span class="brand-item-name">NordicCold</span>
+          </div>
+
+          <div class="brand-logo-item" aria-hidden="true">
+            <span class="brand-item-mark">▲</span>
+            <span class="brand-item-name">PulseSync</span>
+          </div>
+
+          <div class="brand-logo-item" aria-hidden="true">
+            <span class="brand-item-mark">◉</span>
+            <span class="brand-item-name">Meridian MD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leanora Health Journal / Blog Section -->
+    <section class="blog-section" id="blog" aria-labelledby="blog-heading">
+      <div class="blog-container">
+        <div class="blog-header">
+          <div class="blog-header-copy">
+            <span class="blog-eyebrow">Leanora Health Journal</span>
+            <h2 id="blog-heading" class="blog-title">
+              Clinician guides on <span class="blog-title-accent">modern metabolic care</span>
+            </h2>
+            <p class="blog-subtitle">
+              Physician-reviewed deep dives into GLP-1 science, blood biomarkers, and restorative sleep.
+            </p>
+          </div>
+          <a href="blog.html" class="btn btn-outline">Read All Guides →</a>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card">
+            <a href="blog.html?slug=glp1-metabolic-science-explained" class="blog-card-media">
+              <img
+                src="assets/product-glp1.jpg"
+                alt="Leanora GLP-1 weekly pen and clinical box"
+                loading="lazy"
+              />
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-tag">Metabolic Science</span>
+                <span class="blog-read-time">5 min read</span>
+              </div>
+              <h3 class="blog-card-title">
+                <a href="blog.html?slug=glp1-metabolic-science-explained">
+                  How GLP-1 Care Resets Appetite &amp; Metabolic Signaling
+                </a>
+              </h3>
+              <p class="blog-card-excerpt">
+                Why sustainable weight care is driven by biology—not willpower—and how weekly
+                clinician-guided protocols protect lean muscle.
+              </p>
+              <div class="blog-card-footer">
+                <span class="blog-author">By Dr. Elena Ashton, MD</span>
+                <a href="blog.html?slug=glp1-metabolic-science-explained" class="blog-read-link">
+                  Read article →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <a href="blog.html?slug=five-blood-biomarkers-beyond-bmi" class="blog-card-media">
+              <img
+                src="assets/video-lab-thumb.jpg"
+                alt="Clinical diagnostic blood screening vials"
+                loading="lazy"
+              />
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-tag">Lab Diagnostics</span>
+                <span class="blog-read-time">6 min read</span>
+              </div>
+              <h3 class="blog-card-title">
+                <a href="blog.html?slug=five-blood-biomarkers-beyond-bmi">
+                  5 Blood Biomarkers That Matter More Than the Scale Alone
+                </a>
+              </h3>
+              <p class="blog-card-excerpt">
+                From ApoB to fasting insulin and hs-CRP, discover the blood markers Leanora doctors
+                evaluate to catch silent metabolic shifts early.
+              </p>
+              <div class="blog-card-footer">
+                <span class="blog-author">By Dr. Marcus Brooks, PhD</span>
+                <a href="blog.html?slug=five-blood-biomarkers-beyond-bmi" class="blog-read-link">
+                  Read article →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <a href="blog.html?slug=sleep-cortisol-and-metabolic-recovery" class="blog-card-media">
+              <img
+                src="assets/member-4.jpg"
+                alt="Rested Leanora member in morning light"
+                loading="lazy"
+              />
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-tag">Sleep &amp; Recovery</span>
+                <span class="blog-read-time">4 min read</span>
+              </div>
+              <h3 class="blog-card-title">
+                <a href="blog.html?slug=sleep-cortisol-and-metabolic-recovery">
+                  Why Poor Sleep Spikes Cravings—and How to Reset Cortisol
+                </a>
+              </h3>
+              <p class="blog-card-excerpt">
+                Even two nights of fragmented sleep alter leptin and cortisol rhythms. Explore our
+                physicians’ evening recovery protocol.
+              </p>
+              <div class="blog-card-footer">
+                <span class="blog-author">By Dr. Claire Vance, NP</span>
+                <a href="blog.html?slug=sleep-cortisol-and-metabolic-recovery" class="blog-read-link">
+                  Read article →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions Section (Before Newsletter & Footer) -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="faq-container">
+        <div class="faq-grid">
+          <!-- Left Sticky Intro & Support Card -->
+          <div class="faq-intro-col">
+            <span class="faq-eyebrow">Frequently Asked Questions</span>
+            <h2 id="faq-heading" class="faq-title">
+              Answers about <span class="faq-title-accent">Leanora virtual care</span>
+            </h2>
+            <p class="faq-subtitle">
+              Everything you need to know about clinician consultations, GLP-1 eligibility,
+              biomarker lab kits, and doorstep delivery.
+            </p>
+
+            <div class="faq-support-card">
+              <div class="faq-support-badge">Care Concierge · 7 Days a Week</div>
+              <h3 class="faq-support-title">Still have clinical or plan questions?</h3>
+              <p class="faq-support-copy">
+                Check your personalized metabolic fit in seconds or reach out directly to our
+                licensed care team.
+              </p>
+              <div class="faq-support-actions">
+                <a href="#bmi-calculator" class="btn btn-primary">Check BMI Fit</a>
+                <a href="mailto:care@leanorahealth.com" class="btn btn-outline">Contact Care Team</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Accordion List -->
+          <div class="faq-list" id="faq-list">
+            <article class="faq-item is-open">
+              <h3 class="faq-question-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="true"
+                  aria-controls="faq-panel-1"
+                  id="faq-btn-1"
+                >
+                  <span>How do I know if I qualify for GLP-1 or prescription weight care?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                <p>
+                  After completing a brief online medical intake, a board-certified Leanora clinician
+                  reviews your BMI, health history, and goals. Prescription GLP-1 therapies are
+                  typically considered for adults with a BMI of 30+, or 27+ with a weight-related
+                  health factor. If medication isn’t the right fit, your doctor may recommend
+                  Metabolic Balance or Core lifestyle coaching.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-question-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-2"
+                  id="faq-btn-2"
+                >
+                  <span>Are Leanora doctors board-certified and licensed in my state?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+                <p>
+                  Yes. Every Leanora consultation is reviewed by a US-licensed, board-certified
+                  physician or nurse practitioner authorized in your state, supported by 50-state
+                  licensed pharmacy partners and HIPAA-encrypted medical records.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-question-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-3"
+                  id="faq-btn-3"
+                >
+                  <span>How does the at-home Biomarker Lab Kit work?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+                <p>
+                  Your kit arrives within 2 days with simple step-by-step instructions and prepaid
+                  return shipping to a CLIA-certified laboratory. Within days of lab processing, a
+                  Leanora physician reviews your 45+ metabolic, hormone, and cardiovascular markers
+                  and sends an actionable care summary.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-question-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-4"
+                  id="faq-btn-4"
+                >
+                  <span>What is included in my monthly Leanora treatment plan?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+                <p>
+                  Every active treatment plan includes clinician evaluation, ongoing virtual
+                  follow-ups, unlimited messaging with your care team, personalized nutrition and
+                  habit tracking in the Leanora app, and cold-chain 2-day home delivery when
+                  medication is prescribed.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-question-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-5"
+                  id="faq-btn-5"
+                >
+                  <span>How fast is shipping, and is packaging discreet?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+                <p>
+                  Once your prescription is approved, orders ship free via temperature-controlled
+                  2-day express delivery in plain, unmarked packaging to protect your privacy.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-question-heading">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-6"
+                  id="faq-btn-6"
+                >
+                  <span>Can I pause or cancel my Leanora plan anytime?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6" hidden>
+                <p>
+                  Yes. There are no long-term contracts—you can adjust, pause, or cancel your
+                  subscription directly from your Leanora patient portal before your next renewal
+                  date with zero hidden cancellation fees.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section (Visual Left · Light Editorial Form Right) -->
+    <section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-heading">
+      <div class="newsletter-container">
+        <div class="newsletter-split">
+          <!-- Left: Leanora App & Wellness Visual Card -->
+          <div class="newsletter-media-side">
+            <img
+              src="assets/product-app.jpg"
+              alt="Leanora telehealth app tracking daily health score alongside a fresh wellness bowl"
+              class="newsletter-media-img"
+              loading="lazy"
+            />
+            <div class="newsletter-media-badge">
+              <span class="newsletter-badge-dot" aria-hidden="true"></span>
+              <span>Issue #42 · Reviewed by Leanora Clinicians</span>
+            </div>
+          </div>
+
+          <!-- Right: Clean Editorial Copy & Subscription Form -->
+          <div class="newsletter-content-side">
+            <span class="newsletter-eyebrow">Weekly Health Brief</span>
+            <h2 id="newsletter-heading" class="newsletter-title">
+              Get smarter about your health, <span class="newsletter-title-accent">every Tuesday morning</span>
+            </h2>
+            <p class="newsletter-desc">
+              Join 45,000+ readers receiving clear, physician-reviewed guidance on metabolic
+              science, blood biomarkers, and daily longevity habits.
+            </p>
+            <ul class="newsletter-perks">
+              <li>✓ Written by board-certified doctors</li>
+              <li>✓ Practical lab &amp; nutrition guides</li>
+              <li>✓ Unsubscribe anytime in one click</li>
+            </ul>
+
+            <form class="newsletter-form" id="newsletter-form" novalidate>
+              <div class="newsletter-topics" role="group" aria-label="Choose newsletter topics">
+                <button type="button" class="newsletter-topic-btn is-active" aria-pressed="true">
+                  Weight &amp; Metabolic
+                </button>
+                <button type="button" class="newsletter-topic-btn" aria-pressed="false">
+                  Blood Biomarkers
+                </button>
+                <button type="button" class="newsletter-topic-btn" aria-pressed="false">
+                  Sleep &amp; Longevity
+                </button>
+              </div>
+
+              <div class="newsletter-input-group">
+                <label class="sr-only" for="newsletter-email">Email address</label>
+                <input
+                  type="email"
+                  id="newsletter-email"
+                  class="newsletter-input"
+                  placeholder="Enter your email address"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" class="btn btn-primary newsletter-submit">
+                  Subscribe →
+                </button>
+              </div>
+
+              <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite">
+                No spam—just clear clinical science once a week.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" aria-label="Leanora footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <!-- Brand & Compliance Column -->
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-logo footer-brand-logo" aria-label="Leanora Telehealth Home">
+            <span class="brand-mark footer-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="leanora-footer-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#C4B5FD" />
+                    <stop offset="100%" stop-color="#6D28D9" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z"
+                  fill="url(#leanora-footer-grad)"
+                />
+                <path
+                  d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34"
+                  stroke="#FFFFFF"
+                  stroke-width="2.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name footer-brand-name">Leanora</span>
+              <span class="brand-tag footer-brand-tag">Telehealth</span>
+            </span>
+          </a>
+
+          <p class="footer-mission">
+            Board-certified virtual care, clinician-prescribed treatments, and at-home biomarker
+            screening designed around lasting metabolic health.
+          </p>
+
+          <div class="footer-trust-pills" aria-label="Clinical certifications">
+            <span class="footer-trust-pill">HIPAA Compliant</span>
+            <span class="footer-trust-pill">50-State Licensed</span>
+            <span class="footer-trust-pill">CLIA Lab Partners</span>
+          </div>
+
+          <div class="footer-socials" aria-label="Social links">
+            <a href="#newsletter" class="footer-social-link" aria-label="Leanora on Instagram">IG</a>
+            <a href="#newsletter" class="footer-social-link" aria-label="Leanora on LinkedIn">in</a>
+            <a href="#newsletter" class="footer-social-link" aria-label="Leanora on X">X</a>
+            <a href="#screening-video" class="footer-social-link" aria-label="Leanora on YouTube">YT</a>
+          </div>
+        </div>
+
+        <!-- Link Columns -->
+        <nav class="footer-links-grid" aria-label="Footer navigation">
+          <div class="footer-col">
+            <h3 class="footer-col-title">Treatments</h3>
+            <ul class="footer-col-list">
+              <li><a href="pdp.html?product=glp1-weekly-care">GLP-1 Weekly Care</a></li>
+              <li><a href="pdp.html?product=metabolic-balance">Metabolic Balance</a></li>
+              <li><a href="pdp.html?product=biomarker-lab-kit">Biomarker Lab Kit</a></li>
+              <li><a href="pdp.html?product=scalp-density-serum">Scalp Density Serum</a></li>
+              <li><a href="pdp.html?product=restorative-sleep-drops">Restorative Sleep</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Explore</h3>
+            <ul class="footer-col-list">
+              <li><a href="#screening-video">How Screening Works</a></li>
+              <li><a href="#bmi-calculator">BMI Care Check</a></li>
+              <li><a href="#specialists">Clinical Standards</a></li>
+              <li><a href="#reviews">Patient Reviews</a></li>
+              <li><a href="blog.html">Health Journal</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Patient Care</h3>
+            <ul class="footer-col-list">
+              <li><a href="cart.html">Your Care Cart</a></li>
+              <li><a href="quiz.html">Book Consultation</a></li>
+              <li><a href="mailto:care@leanorahealth.com">care@leanorahealth.com</a></li>
+              <li><a href="#services">2-Day Cold Shipping</a></li>
+              <li><a href="quiz.html">Check Eligibility</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Legal &amp; Safety</h3>
+            <ul class="footer-col-list">
+              <li><a href="#privacy">HIPAA Privacy Notice</a></li>
+              <li><a href="#telehealth-consent">Telehealth Consent</a></li>
+              <li><a href="#terms">Terms of Service</a></li>
+              <li><a href="#safety">Important Safety Info</a></li>
+              <li><a href="#accessibility">Accessibility</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-medical-note">
+        <p>
+          *Clinical weight and biomarker outcomes vary based on individual health history and
+          clinician-guided adherence. **Prescription products require an online consultation and
+          clinical evaluation by a licensed Leanora provider. Leanora does not replace emergency
+          medical services; if you are experiencing a medical emergency, call 911 immediately.
+        </p>
+      </div>
+
+      <!-- Oversized Footer Brand Display Logo -->
+      <div class="footer-mega-brand" aria-hidden="true">
+        <span class="footer-mega-mark">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="leanora-mega-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C4B5FD" />
+                <stop offset="100%" stop-color="#6D28D9" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z"
+              fill="url(#leanora-mega-grad)"
+            />
+            <path
+              d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34"
+              stroke="#FFFFFF"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="footer-mega-wordmark">Leanora</span>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Leanora Health, Inc. All rights reserved.</p>
+        <a href="#" class="footer-back-top">Back to top &#8593;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Video Showcase Modal -->
+  <div
+    class="video-modal"
+    id="video-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="video-modal-title"
+    hidden
+  >
+    <div class="video-modal-backdrop" id="video-modal-backdrop"></div>
+    <div class="video-modal-dialog">
+      <div class="video-modal-header">
+        <div>
+          <span class="video-modal-badge">Leanora Diagnostics</span>
+          <h3 id="video-modal-title" class="video-modal-title">How At-Home Screening Works</h3>
+        </div>
+        <button
+          type="button"
+          class="video-modal-close"
+          id="video-modal-close"
+          aria-label="Close video player"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="video-player-stage">
+        <video
+          class="modal-video-element"
+          id="screening-modal-video"
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/video-cell-sphere.jpg"
+        >
+          <source src="assets/screening-video.mp4" type="video/mp4" />
+        </video>
+        <div class="video-player-overlay" id="video-player-overlay">
+          <div class="video-chapter-pill" id="video-chapter-pill">Leanora Diagnostics · Preventive Screening</div>
+          <p class="video-caption" id="video-caption">Order your at-home Leanora kit with free 2-day delivery and clinician review.</p>
+        </div>
+      </div>
+
+      <div class="video-player-controls">
+        <button type="button" class="video-ctrl-btn" id="video-play-toggle" aria-label="Pause video">
+          Pause
+        </button>
+        <input
+          type="range"
+          class="video-scrubber"
+          id="video-scrubber"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Video timeline"
+        />
+        <span class="video-time" id="video-time">0:00 / 0:08</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

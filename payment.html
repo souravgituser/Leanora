@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout &amp; Payment — Leanora Telehealth</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <div class="header-left">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html#services" class="nav-link">Services</a></li>
+            <li><a href="quiz.html" class="nav-link">Eligibility Quiz</a></li>
+            <li><a href="index.html#blog" class="nav-link">Journal</a></li>
+            <li><a href="index.html#faq" class="nav-link">Care FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-center">
+        <a href="index.html" class="brand-logo" aria-label="Leanora Telehealth Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leanora-logo-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#5B21B6" />
+                </linearGradient>
+              </defs>
+              <path d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z" fill="url(#leanora-logo-grad)" />
+              <path d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Leanora</span>
+            <span class="brand-tag">Telehealth</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <a href="cart.html" class="btn btn-ghost header-cart-link" aria-label="View shopping cart">
+          Cart
+          <span class="cart-count-badge" data-cart-count hidden>0</span>
+        </a>
+        <a href="cart.html" class="btn btn-outline">Edit Cart</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#services" class="mobile-nav-link">Services</a></li>
+          <li><a href="quiz.html" class="mobile-nav-link">Eligibility Quiz</a></li>
+          <li><a href="index.html#blog" class="mobile-nav-link">Journal</a></li>
+          <li><a href="index.html#faq" class="mobile-nav-link">Care FAQ</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <a href="cart.html" class="btn btn-outline">Cart</a>
+          <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-page-main">
+    <div class="inner-container">
+      <div class="checkout-stepper" aria-label="Checkout progress">
+        <span class="step-pill is-done"><span class="step-pill-num">✓</span> Eligibility</span>
+        <span class="step-pill is-done"><span class="step-pill-num">✓</span> Cart</span>
+        <span class="step-pill is-active"><span class="step-pill-num">3</span> Payment</span>
+        <span class="step-pill"><span class="step-pill-num">4</span> Confirmed</span>
+      </div>
+
+      <h1 class="pdp-title" style="margin-bottom:24px">Secure Checkout</h1>
+      <div id="payment-root"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Leanora footer">
+    <div class="footer-container">
+      <div class="footer-bottom" style="padding-top:0">
+        <p class="footer-copyright">&copy; 2026 Leanora Health, Inc. · 256-Bit Encrypted Checkout</p>
+        <a href="cart.html" class="footer-back-top">← Return to Cart</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const store = window.LeanoraStore;
+      if (!store) return;
+
+      const rootEl = document.getElementById("payment-root");
+      const items = store.getCart();
+
+      if (items.length === 0) {
+        rootEl.innerHTML = `
+          <div class="surface-card" style="text-align:center;padding:48px 24px">
+            <h2 style="margin:0 0 10px;color:var(--purple-950)">Your cart is empty</h2>
+            <p style="margin:0 0 22px;color:var(--text-secondary)">Select a treatment before proceeding to payment.</p>
+            <a href="pdp.html" class="btn btn-primary">Browse Treatments</a>
+          </div>
+        `;
+        return;
+      }
+
+      const quiz = store.getQuizResult();
+      const promoApplied = sessionStorage.getItem("leanora_promo") === "LEANORA15";
+      const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+      const discount = promoApplied ? Number((subtotal * 0.15).toFixed(2)) : 0;
+      const total = Math.max(0, subtotal - discount);
+
+      let paymentMethod = "Card";
+
+      rootEl.innerHTML = `
+        <form class="commerce-grid" id="checkout-form" novalidate>
+          <div class="surface-card" style="display:flex;flex-direction:column;gap:24px">
+            <div>
+              <h2 style="margin:0 0 14px;font-size:1.2rem;color:var(--purple-950)">1. Patient &amp; Delivery Address</h2>
+              <div class="quiz-form-grid">
+                <div class="field-group">
+                  <label class="field-label" for="co-name">Full Name</label>
+                  <input class="field-input" id="co-name" type="text" required value="${quiz && quiz.fullName ? quiz.fullName : ""}" placeholder="Jordan Taylor" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="co-email">Email for Order Updates</label>
+                  <input class="field-input" id="co-email" type="email" required placeholder="jordan@example.com" />
+                </div>
+                <div class="field-group field-group--full">
+                  <label class="field-label" for="co-street">Street Address (Discreet Packaging)</label>
+                  <input class="field-input" id="co-street" type="text" required placeholder="742 Evergreen Ave, Apt 4B" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="co-city">City</label>
+                  <input class="field-input" id="co-city" type="text" required placeholder="Austin" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="co-zip">State &amp; ZIP</label>
+                  <input class="field-input" id="co-zip" type="text" required value="${quiz && quiz.stateCode ? `${quiz.stateCode} ` : ""}" placeholder="TX 78701" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 style="margin:0 0 14px;font-size:1.2rem;color:var(--purple-950)">2. Payment Method</h2>
+              <div class="payment-tabs" role="group" aria-label="Payment method">
+                <button type="button" class="payment-tab is-active" data-method="Card">Credit / Debit</button>
+                <button type="button" class="payment-tab" data-method="HSA / FSA">HSA / FSA Card</button>
+                <button type="button" class="payment-tab" data-method="Express Pay">Express Pay</button>
+              </div>
+
+              <div class="quiz-form-grid" id="card-fields">
+                <div class="field-group field-group--full">
+                  <label class="field-label" for="co-card">Card Number</label>
+                  <input class="field-input" id="co-card" type="text" inputmode="numeric" maxlength="19" placeholder="4532 •••• •••• 4242" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="co-exp">Expiration (MM/YY)</label>
+                  <input class="field-input" id="co-exp" type="text" maxlength="5" placeholder="08/29" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="co-cvc">Security Code (CVC)</label>
+                  <input class="field-input" id="co-cvc" type="text" inputmode="numeric" maxlength="4" placeholder="123" required />
+                </div>
+              </div>
+
+              <label style="display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:0.82rem;line-height:1.45;color:var(--text-secondary);cursor:pointer">
+                <input type="checkbox" id="co-consent" checked style="margin-top:3px" />
+                <span>I agree to the Leanora Telehealth Consent &amp; HIPAA Privacy Notice and authorize physician evaluation of my selected care plan.</span>
+              </label>
+
+              <p class="quiz-error" id="co-error" hidden></p>
+            </div>
+          </div>
+
+          <aside class="surface-card summary-card">
+            <h2 style="margin:0 0 14px;font-size:1.2rem;color:var(--purple-950)">Order Review (${items.length})</h2>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+              ${items
+                .map(
+                  (item) => `
+                <div style="display:flex;justify-content:space-between;gap:10px;font-size:0.86rem">
+                  <span><strong>${item.quantity} × ${item.name}</strong><br><span style="color:var(--text-secondary);font-size:0.76rem">${item.planLabel}</span></span>
+                  <strong>${store.formatCurrency(item.unitPrice * item.quantity)}</strong>
+                </div>`
+                )
+                .join("")}
+            </div>
+
+            <div class="summary-row"><span>Clinician Review</span><strong style="color:#059669">Free</strong></div>
+            <div class="summary-row"><span>2-Day Express Shipping</span><strong style="color:#059669">Free</strong></div>
+            ${
+              promoApplied
+                ? `<div class="summary-row"><span>Discount (LEANORA15)</span><strong style="color:#059669">−${store.formatCurrency(discount)}</strong></div>`
+                : ""
+            }
+            <div class="summary-row summary-row--total">
+              <span>Total Due Today</span>
+              <span>${store.formatCurrency(total)}</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;padding:14px">
+              Complete Order &amp; Book Visit →
+            </button>
+            <p style="margin:12px 0 0;font-size:0.74rem;text-align:center;color:var(--text-secondary)">
+              Full refund guaranteed if a Leanora clinician determines a prescription is not appropriate for you.
+            </p>
+          </aside>
+        </form>
+      `;
+
+      const tabs = rootEl.querySelectorAll(".payment-tab");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          paymentMethod = tab.dataset.method;
+          tabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+        });
+      });
+
+      const cardInput = document.getElementById("co-card");
+      cardInput.addEventListener("input", () => {
+        const digits = cardInput.value.replace(/\D/g, "").slice(0, 16);
+        cardInput.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+      });
+
+      document.getElementById("checkout-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const errEl = document.getElementById("co-error");
+        errEl.hidden = true;
+
+        const name = document.getElementById("co-name").value.trim();
+        const email = document.getElementById("co-email").value.trim();
+        const street = document.getElementById("co-street").value.trim();
+        const city = document.getElementById("co-city").value.trim();
+        const zip = document.getElementById("co-zip").value.trim();
+        const cardDigits = cardInput.value.replace(/\D/g, "");
+        const exp = document.getElementById("co-exp").value.trim();
+        const cvc = document.getElementById("co-cvc").value.trim();
+        const consent = document.getElementById("co-consent").checked;
+
+        if (!name || !email || !street || !city || !zip) {
+          errEl.textContent = "Please complete all shipping and patient contact fields.";
+          errEl.hidden = false;
+          return;
+        }
+        if (cardDigits.length < 12 || exp.length < 4 || cvc.length < 3) {
+          errEl.textContent = "Please enter valid card details to complete checkout.";
+          errEl.hidden = false;
+          return;
+        }
+        if (!consent) {
+          errEl.textContent = "Please accept the Telehealth Consent & Privacy Notice.";
+          errEl.hidden = false;
+          return;
+        }
+
+        const orderId = `LNR-${Math.floor(100000 + Math.random() * 900000)}`;
+        store.saveOrder({
+          orderId,
+          createdAt: new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          }),
+          items,
+          subtotal,
+          discount,
+          total,
+          patient: { name, email },
+          shipping: { street, city, zip },
+          payment: { method: paymentMethod, last4: cardDigits.slice(-4) },
+        });
+
+        store.clearCart();
+        sessionStorage.removeItem("leanora_promo");
+        window.location.href = "order-confirm.html";
+      });
+    })();
+  </script>
+</body>
+</html>

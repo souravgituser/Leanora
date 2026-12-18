@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart — Leanora Telehealth</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <div class="header-left">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html#services" class="nav-link">Services</a></li>
+            <li><a href="quiz.html" class="nav-link">Eligibility Quiz</a></li>
+            <li><a href="index.html#blog" class="nav-link">Journal</a></li>
+            <li><a href="index.html#faq" class="nav-link">Care FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-center">
+        <a href="index.html" class="brand-logo" aria-label="Leanora Telehealth Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leanora-logo-grad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#5B21B6" />
+                </linearGradient>
+              </defs>
+              <path d="M13 5C13 3.343 14.343 2 16 2H20C21.657 2 23 3.343 23 5V13H31C32.657 13 34 14.343 34 16V20C34 21.657 32.657 23 31 23H23V31C23 32.657 21.657 34 20 34H16C14.343 34 13 32.657 13 31V23H5C3.343 23 2 21.657 2 20V16C2 14.343 3.343 13 5 13H13V5Z" fill="url(#leanora-logo-grad)" />
+              <path d="M2 18.5H9.5L13 11.5L18 24.5L22 14.5L25 18.5H34" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Leanora</span>
+            <span class="brand-tag">Telehealth</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <a href="cart.html" class="btn btn-ghost header-cart-link" aria-label="View shopping cart">
+          Cart
+          <span class="cart-count-badge" data-cart-count hidden>0</span>
+        </a>
+        <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#services" class="mobile-nav-link">Services</a></li>
+          <li><a href="quiz.html" class="mobile-nav-link">Eligibility Quiz</a></li>
+          <li><a href="index.html#blog" class="mobile-nav-link">Journal</a></li>
+          <li><a href="index.html#faq" class="mobile-nav-link">Care FAQ</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <a href="cart.html" class="btn btn-outline">Cart</a>
+          <a href="quiz.html" class="btn btn-primary">Book a Visit</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-page-main">
+    <div class="inner-container">
+      <div class="checkout-stepper" aria-label="Checkout progress">
+        <span class="step-pill is-done"><span class="step-pill-num">✓</span> Eligibility</span>
+        <span class="step-pill is-active"><span class="step-pill-num">2</span> Cart</span>
+        <span class="step-pill"><span class="step-pill-num">3</span> Payment</span>
+        <span class="step-pill"><span class="step-pill-num">4</span> Confirmed</span>
+      </div>
+
+      <h1 class="pdp-title" style="margin-bottom:24px">Your Care Cart</h1>
+
+      <div id="cart-root"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Leanora footer">
+    <div class="footer-container">
+      <div class="footer-bottom" style="padding-top:0">
+        <p class="footer-copyright">&copy; 2026 Leanora Health, Inc. All rights reserved.</p>
+        <a href="pdp.html" class="footer-back-top">← Browse Treatments</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const store = window.LeanoraStore;
+      if (!store) return;
+
+      const rootEl = document.getElementById("cart-root");
+      let promoApplied = sessionStorage.getItem("leanora_promo") === "LEANORA15";
+
+      function renderCart() {
+        const items = store.getCart();
+        if (items.length === 0) {
+          rootEl.innerHTML = `
+            <div class="surface-card" style="text-align:center;padding:54px 24px">
+              <span class="section-eyebrow">Empty Cart</span>
+              <h2 style="margin:0 0 10px;font-size:1.55rem;color:var(--purple-950)">No treatments in your cart yet</h2>
+              <p style="margin:0 0 24px;color:var(--text-secondary)">Explore our clinician-curated treatments or complete a 2-minute eligibility quiz to get matched.</p>
+              <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                <a href="pdp.html" class="btn btn-primary">Explore Treatments</a>
+                <a href="quiz.html" class="btn btn-outline">Take Eligibility Quiz</a>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+        const discount = promoApplied ? Number((subtotal * 0.15).toFixed(2)) : 0;
+        const total = Math.max(0, subtotal - discount);
+        const needsQuiz = items.some((item) => item.requiresQuiz && !store.isProductEligible(item.slug));
+
+        rootEl.innerHTML = `
+          <div class="commerce-grid">
+            <div class="cart-list">
+              ${items
+                .map(
+                  (item) => `
+                <article class="cart-item">
+                  <img src="${item.image}" alt="${item.name}" class="cart-item-img" />
+                  <div>
+                    <span class="product-badge product-badge--rx" style="position:static;display:inline-block;margin-bottom:6px">${item.badge}</span>
+                    <h2 class="cart-item-title"><a href="pdp.html?product=${item.slug}">${item.name}</a></h2>
+                    <div class="cart-item-meta">${item.planLabel} · ${store.formatCurrency(item.unitPrice)} each</div>
+                    ${
+                      item.requiresQuiz && !store.isProductEligible(item.slug)
+                        ? `<div style="margin-top:6px;font-size:0.76rem;font-weight:700;color:#b45309">⚠ Requires quick <a href="quiz.html?product=${item.slug}" style="text-decoration:underline">Eligibility Quiz</a></div>`
+                        : ""
+                    }
+                  </div>
+                  <div class="cart-item-controls">
+                    <strong style="font-size:1.1rem;color:var(--purple-950)">${store.formatCurrency(item.unitPrice * item.quantity)}</strong>
+                    <div class="qty-box">
+                      <button type="button" class="qty-btn" data-qty="-1" data-slug="${item.slug}" data-plan="${item.planId}" aria-label="Decrease quantity">−</button>
+                      <strong>${item.quantity}</strong>
+                      <button type="button" class="qty-btn" data-qty="1" data-slug="${item.slug}" data-plan="${item.planId}" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button type="button" class="remove-link" data-remove="1" data-slug="${item.slug}" data-plan="${item.planId}">Remove</button>
+                  </div>
+                </article>`
+                )
+                .join("")}
+            </div>
+
+            <aside class="surface-card summary-card">
+              <h2 style="margin:0 0 14px;font-size:1.25rem;color:var(--purple-950)">Order Summary</h2>
+              <div class="summary-row"><span>Subtotal</span><strong>${store.formatCurrency(subtotal)}</strong></div>
+              <div class="summary-row"><span>Clinician Consultation</span><strong style="color:#059669">Free</strong></div>
+              <div class="summary-row"><span>2-Day Express Shipping</span><strong style="color:#059669">Free</strong></div>
+              ${
+                promoApplied
+                  ? `<div class="summary-row"><span>Promo (LEANORA15 · 15% off)</span><strong style="color:#059669">−${store.formatCurrency(discount)}</strong></div>`
+                  : ""
+              }
+
+              <div class="promo-row">
+                <input type="text" class="field-input" id="promo-input" placeholder="Promo code (try LEANORA15)" value="${promoApplied ? "LEANORA15" : ""}" aria-label="Promo code" />
+                <button type="button" class="btn btn-outline" id="promo-apply-btn">Apply</button>
+              </div>
+              <p id="promo-msg" style="margin:0 0 8px;font-size:0.78rem;font-weight:600;color:var(--purple-700)" hidden></p>
+
+              <div class="summary-row summary-row--total">
+                <span>Total</span>
+                <span>${store.formatCurrency(total)}</span>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
+                ${
+                  needsQuiz
+                    ? `<a href="quiz.html?product=${items.find((i) => i.requiresQuiz && !store.isProductEligible(i.slug)).slug}" class="btn btn-primary" style="width:100%">Complete Eligibility Quiz First →</a>`
+                    : `<a href="payment.html" class="btn btn-primary" style="width:100%">Proceed to Payment →</a>`
+                }
+                <a href="pdp.html" class="btn btn-outline" style="width:100%">Add Another Treatment</a>
+              </div>
+            </aside>
+          </div>
+        `;
+
+        rootEl.querySelectorAll("[data-qty]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            store.updateCartItemQty(btn.dataset.slug, btn.dataset.plan, Number(btn.dataset.qty));
+            renderCart();
+          });
+        });
+
+        rootEl.querySelectorAll("[data-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            store.removeCartItem(btn.dataset.slug, btn.dataset.plan);
+            renderCart();
+          });
+        });
+
+        document.getElementById("promo-apply-btn").addEventListener("click", () => {
+          const code = document.getElementById("promo-input").value.trim().toUpperCase();
+          const msgEl = document.getElementById("promo-msg");
+          if (code === "LEANORA15") {
+            promoApplied = true;
+            sessionStorage.setItem("leanora_promo", "LEANORA15");
+            renderCart();
+          } else {
+            msgEl.textContent = "Try promo code LEANORA15 for 15% off your first order.";
+            msgEl.hidden = false;
+          }
+        });
+      }
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
